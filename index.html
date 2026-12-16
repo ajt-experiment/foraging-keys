@@ -83,6 +83,10 @@ body:not(.home) #lib{display:none}
 .b-go{background:var(--acc);color:#1b261d}
 .tb.go{background:var(--acc);color:#1b261d;border-color:var(--acc);font-weight:600}
 .res p{max-width:68ch}
+.ph{margin:16px 0 4px;max-width:520px}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--line)}
+.ph .wait{aspect-ratio:4/3;border-radius:12px;background:var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.ph figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .res .more{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .res a{color:var(--ink);font-weight:600}
 .path{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
@@ -641,8 +645,9 @@ function drawRun(){
     const nk = r.next && KEYS.find(x=>x.id===r.next);
     body = `<div class="res"><p class="cn">Result</p><h3>${esc(r.name)}</h3>${r.sci?`<i class="sci">${esc(r.sci)}</i>`:''}
       <span class="badge b-${r.v}">${label}</span>
+      ${r.sci?`<figure class="ph" data-q="${esc(photoName(r.sci))}"><div class="wait">Loading photo…</div></figure>`:''}
       <p>${esc(r.t)}</p>${r.v==='edible'?`<p class="hint">${esc(k.note)}</p>`:''}
-      <div class="more">${r.sci?`<a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.sci.split(',')[0])}" target="_blank" rel="noopener">Compare photos on iNaturalist ↗</a>`:''}
+      <div class="more">${r.sci?`<a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.sci.split(',')[0])}" target="_blank" rel="noopener">See more photos on iNaturalist ↗</a>`:''}
       ${nk?`<button class="tb${r.v==='go'?' go':''}" data-go="${nk.id}">Open the ${esc(nk.title.toLowerCase())} key</button>`:''}</div></div>`;
   }
   const trail = state.path.length ? `<div class="path"><h4>Your choices (tap one to go back to it)</h4><ol>${state.path.map(([c,i],n)=>`<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(k.couplets[c].leads[i].t)}</button></li>`).join('')}</ol></div>` : '';
@@ -651,13 +656,51 @@ function drawRun(){
     <p class="intro">${esc(k.intro).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p><div class="step">${body}</div>${trail}`;
 }
 
+/* ============ PHOTOS ============
+   Each result shows one openly licensed photo from iNaturalist, with the
+   photographer's credit and the name of the species actually pictured. */
+function photoName(sci){
+  return sci.split(/,| or | and /)[0].replace(/\(.*?\)/g,'').replace(/\s+(group|species|relatives)\b.*$/i,'').trim();
+}
+const photoCache = {};
+async function findPhoto(name){
+  if (name in photoCache) return photoCache[name];
+  const norm = x => x.toLowerCase().replace(/\bvar\.\s*/,'').replace(/\s+/g,' ').trim();
+  const api = 'https://api.inaturalist.org/v1/taxa';
+  let taxon = null;
+  for (const q of [name, name.split(' ').slice(0,2).join(' ')]){
+    const d = await (await fetch(`${api}?q=${encodeURIComponent(q.replace(/\bvar\.\s*/,''))}&per_page=10`)).json();
+    taxon = (d.results||[]).find(t => norm(t.name) === norm(q)) || (d.results||[]).find(t => norm(t.matched_term||'') === norm(q));
+    if (taxon) break;
+  }
+  if (!taxon) return photoCache[name] = null;
+  const full = (await (await fetch(`${api}/${taxon.id}`)).json()).results?.[0];
+  const photos = [full?.default_photo, ...(full?.taxon_photos||[]).map(x => x.photo)].filter(ph => ph && ph.license_code);
+  const ph = photos[0];
+  return photoCache[name] = ph ? {url: ph.medium_url || ph.url.replace('square','medium'), credit: ph.attribution, shows: taxon.name, common: taxon.preferred_common_name || ''} : null;
+}
+async function loadPhoto(){
+  const fig = document.querySelector('.ph'); if (!fig) return;
+  const name = fig.dataset.q;
+  try {
+    const ph = await findPhoto(name);
+    if (!fig.isConnected || fig.dataset.q !== name) return;
+    if (!ph) return fig.remove();
+    fig.innerHTML = '<img alt=""><figcaption></figcaption>';
+    const img = fig.querySelector('img');
+    img.src = ph.url; img.alt = 'Photo of ' + ph.shows;
+    img.onerror = () => fig.remove();
+    fig.querySelector('figcaption').textContent = `Shows: ${ph.shows}${ph.common ? ' (' + ph.common + ')' : ''}. ${ph.credit}. Via iNaturalist.`;
+  } catch(e){ fig.remove(); }
+}
+
 function drawFull(){
   const k = keyOf();
   const dest = g => String(g).startsWith('r:') ? k.results[g.slice(2)].name : '→ ' + g;
   $('fk').innerHTML = Object.entries(k.couplets).map(([n,c]) => c.leads.map((l,i)=>`<div><b>${n}${letter(i)}</b><span>${esc(l.t)}</span><em>${esc(dest(l.go))}</em></div>`).join('')).join('');
 }
 
-function draw(){ document.body.classList.toggle('home', !!state.home); if (state.home) drawLib(); else { drawRun(); drawFull(); } const h = state.home ? 'home' : state.key; try{ if(location.hash.slice(1)!==h) history.replaceState(null,'','#'+h);}catch(e){} }
+function draw(){ document.body.classList.toggle('home', !!state.home); if (state.home) drawLib(); else { drawRun(); drawFull(); loadPhoto(); } const h = state.home ? 'home' : state.key; try{ if(location.hash.slice(1)!==h) history.replaceState(null,'','#'+h);}catch(e){} }
 function toTop(){ if (state.home) window.scrollTo({top:0}); else $('run').scrollIntoView({block:'start'}); }
 
 /* ============ ACTIONS ============ */
