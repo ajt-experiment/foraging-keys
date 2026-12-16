@@ -111,7 +111,7 @@ footer{color:var(--mute);font-size:14px;padding-bottom:30px}
 </style>
 <details id="full"><summary>Show the whole key</summary><div class="fk" id="fk"></div></details>
 
-<footer>Keys written for West Coast species (California to the Pacific Northwest). Taxonomy follows Arora &amp; Simonini (2008) for California porcini, Kuo et al. (2012) for North American morels, current Cantharellus splits, Lactarius rubidus (2013) for candy caps, Matheny &amp; Swenie (2018) for lilac Inocybe, and Thiers (1997) and Methven (1997) for California Russula and Lactarius. Colors vary with age and weather, and several species can only be separated with a microscope or DNA.</footer>
+<footer id="refs"></footer>
 </main>
 <div id="tip" role="tooltip"></div>
 
@@ -851,6 +851,31 @@ function drawRun(){
     <p class="intro">${esc(k.intro).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p><div class="step">${body}</div>${trail}`;
 }
 
+/* Sources shown at the bottom of each key (trusted, hand-written HTML). */
+const REFS = {
+  start:'Desjardin, Wood &amp; Stevens (2015), <i>California Mushrooms</i>; Siegel &amp; Schwarz (2016), <i>Mushrooms of the Redwood Coast</i>; MykoWeb, <i>California Fungi</i>.',
+  chanterelles:"Arora &amp; Dunham (2008), <i>Cantharellus californicus</i> sp. nov., Economic Botany; Dunham, O'Dell &amp; Molina (2003), <i>C. cascadensis</i>, Mycological Research; MykoWeb, <i>California Fungi</i>.",
+  craterellus:'Arora &amp; Frank (2015), Index Fungorum 249 (<i>C. calicornucopioides</i>, <i>C. atrocinereus</i>); Trappe (2004), habitat of <i>C. tubaeformis</i> in Oregon, Mycologia; IUCN Red List (2025), <i>C. atrocinereus</i>.',
+  porcini:'Arora &amp; Simonini (2008), California porcini, Economic Botany; Thiers (1975), <i>California Mushrooms: A Field Guide to the Boletes</i>; Duffy, <i>Toxic Fungi of Western North America</i>.',
+  morels:'Kuo et al. (2012), Taxonomic revision of true morels in Canada and the United States, Mycologia; Pilz et al. (2007), USDA PNW-GTR-710; MushroomExpert.com.',
+  candycaps:'Methven (1997), <i>Agaricales of California 10: Lactarius</i>; Wood et al. (2012), the maple odor of the candy cap; MykoWeb, <i>California Fungi</i>.',
+  blewits:'Matheny &amp; Swenie (2018), the <i>Inocybe geophylla</i> group in North America, Mycologia; MykoWeb, <i>California Fungi</i>; MushroomExpert.com.',
+  lactarius:'Methven (1997), <i>Agaricales of California 10: Lactarius</i>; Hesler &amp; Smith (1979), <i>North American Species of Lactarius</i>; MykoWeb, <i>California Fungi</i>.',
+  russula:'Thiers (1997), <i>Agaricales of California 9: Russula</i>; Santa Cruz Mycoflora Project; MykoWeb, <i>California Fungi</i>.',
+  matsutake:"Trudell et al. (2017), matsutake species of North America; Beaty Biodiversity Museum, Smith's amanita vs. pine mushroom; MykoWeb, <i>California Fungi</i>.",
+  agaricus:'MykoWeb, <i>California Fungi</i>; Duffy, <i>Toxic Fungi of Western North America</i>; Beaty Biodiversity Museum (<i>A. deardorffensis</i>).',
+  armillaria:'Thiers &amp; Sundberg (1976), Armillaria in the western United States, Madroño; UC IPM Pest Notes, Armillaria root rot; MushroomExpert.com (<i>Galerina marginata</i>).',
+  cortinarius:'Duffy, <i>Toxic Fungi of Western North America</i> (Cortinarius and orellanine chapters); MushroomExpert.com, genus Cortinarius; Beaty Biodiversity Museum (<i>C. violaceus</i>, <i>C. traganus</i>).',
+  inkycaps:'Van de Bogart (1976), the genus Coprinus in western North America; MykoWeb, <i>California Fungi</i>; Beaty Biodiversity Museum (<i>Coprinus comatus</i>).',
+  oysters:'University of Florida IFAS, <i>Oyster Mushrooms (Pleurotus species) of Florida</i>; Beaty Biodiversity Museum (<i>Pleurotus pulmonarius</i>, <i>Pleurocybella porrigens</i>); MykoWeb, <i>California Fungi</i>.',
+  amanitas:'Thiers (1982), <i>Agaricales of California 1: Amanitaceae</i>; Schwarz (2011), Key to Amanita of the central and northern California coast; Duffy, <i>Toxic Fungi of Western North America</i>.'
+};
+function drawRefs(){
+  const tail = ' Colors vary with age and weather, and many species can only be separated with a microscope or DNA. Photos come from iNaturalist and are credited under each one.';
+  $('refs').innerHTML = state.home
+    ? 'Keys written for West Coast species, California to the Pacific Northwest. General references: ' + REFS.start + tail
+    : '<strong>Sources for this key:</strong> ' + (REFS[state.key] || REFS.start) + tail;
+}
 /* ============ PHOTOS ============
    Each result shows one openly licensed photo from iNaturalist, with the
    photographer's credit and the name of the species actually pictured. */
@@ -899,7 +924,7 @@ function drawFull(){
   $('fk').innerHTML = Object.entries(k.couplets).map(([n,c]) => c.leads.map((l,i)=>`<div><b>${n}${letter(i)}</b><span>${esc(l.t)}</span><em>${esc(dest(l.go))}</em></div>`).join('')).join('');
 }
 
-function draw(){ document.body.classList.toggle('home', !!state.home); if (state.home) drawLib(); else { drawRun(); drawFull(); loadPhoto(); } const h = state.home ? 'home' : state.key; try{ if(location.hash.slice(1)!==h) history.replaceState(null,'','#'+h);}catch(e){} }
+function draw(){ document.body.classList.toggle('home', !!state.home); if (state.home) drawLib(); else { drawRun(); drawFull(); loadPhoto(); } drawRefs(); const h = state.home ? 'home' : state.key; try{ if(location.hash.slice(1)!==h) history.replaceState(null,'','#'+h);}catch(e){} }
 function toTop(){ if (state.home) window.scrollTo({top:0}); else $('run').scrollIntoView({block:'start'}); }
 
 /* ============ ACTIONS ============ */
