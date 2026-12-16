@@ -122,10 +122,10 @@ const KEYS = [
 {
   id:'start', title:'Where do I start?', latin:'Pick the right key',
   sub:'A few quick questions that send you to the right key',
-  intro:'Not sure which key fits your mushroom? Answer these and you\'ll be handed off to the right one. Have the whole mushroom in hand, stem base included.',
+  intro:'Not sure which key fits your mushroom? Answer these and you\'ll be handed off to the right one. Before you start, dig the whole mushroom up, base and all: loosen the soil around it with a knife or trowel and lift it out. Don\'t cut or snap it off at the ground. The bottom of the stem is how you rule out deadly amanitas.',
   icon:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e8902a"/><path d="M32 14l6 18-6 18-6-18z" fill="#fffdf7"/><path d="M32 32l6 0-6 18z" fill="#1b261d" opacity=".25"/><circle cx="32" cy="32" r="3" fill="#1b261d"/></svg>',
   couplets:{
-    1:{leads:[
+    1:{hint:'Have the whole mushroom in hand, dug up with the base intact.',leads:[
       {t:'Cap honeycombed with pits, or brain-like, wrinkled or saddle-shaped with nothing underneath', go:'r:morels'},
       {t:'An ordinary cap with something underneath: gills, ridges or pores', go:2}]},
     2:{hint:'Turn it over and look at the underside of the cap.',leads:[
@@ -134,7 +134,7 @@ const KEYS = [
     3:{hint:'Run a fingertip across the underside.',leads:[
       {t:'Blunt, shallow, forked ridges (false gills) running down the stem; vase-shaped', go:'r:chanterelles'},
       {t:'Thin, sharp-edged true gills', go:4}]},
-    4:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+    4:{hint:'Look at the very bottom of the stem. If it was cut or broken off, go back and dig up another one whole. If you can\'t, choose 4a and treat it as a possible Amanita.',leads:[
       {t:'Base sitting in a cup or sac, or swollen into a bulb (warty, rimmed or torpedo-shaped)', go:'r:amanitas'},
       {t:'Stem base plain or tapering', go:9}]},
     5:{hint:'Cut across the gills of a fresh specimen.',leads:[
@@ -379,7 +379,7 @@ const KEYS = [
   intro:'For mushrooms with brittle flesh that bleed a liquid (latex) when the gills are cut. Use fresh, moist specimens: old or dry ones may not bleed.',
   icon:'<svg viewBox="0 0 64 64"><path d="M6 24c0-12 52-12 52 0-6 8-46 8-52 0z" fill="#d9772e"/><path d="M14 18q18-6 36 0M10 23q22-6 44 0" stroke="#f2b36e" stroke-width="2" fill="none"/><path d="M27 29h10l2 27H25z" fill="#e7a565"/><path d="M45 30c0 3 3 5 3 7a3 3 0 0 1-6 0c0-2 3-4 3-7z" fill="#a8261c"/></svg>',
   couplets:{
-    1:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+    1:{hint:'Look at the very bottom of the stem. If it was cut or broken off, dig up another one whole. If you can\'t, choose 1a and treat it as a possible Amanita.',leads:[
       {t:'Stem with a ring, or base sitting in a cup-like sac or swollen bulb', go:'r:amanita'},
       {t:'No ring and no sac at the base', go:2}]},
     2:{hint:'Cut across the gills of a fresh specimen.',leads:[
@@ -427,7 +427,7 @@ const KEYS = [
   intro:'For mushrooms whose stem snaps cleanly like chalk and whose gills bleed nothing. California has hundreds of russulas, many unnamed, so this key covers the common, distinctive ones.',
   icon:'<svg viewBox="0 0 64 64"><path d="M6 26C6 10 58 10 58 26c-6 4-46 4-52 0z" fill="#c8323a"/><path d="M8 28h48c-4 3-44 3-48 0z" fill="#f4efe0"/><path d="M26 31h12l2 25H24z" fill="#f4efe0"/><path d="M30 40l2 4 2-3" stroke="#c9c2ad" stroke-width="1.5" fill="none"/></svg>',
   couplets:{
-    1:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+    1:{hint:'Look at the very bottom of the stem. If it was cut or broken off, dig up another one whole. If you can\'t, choose 1a and treat it as a possible Amanita.',leads:[
       {t:'Stem with a ring, or base sitting in a cup-like sac or swollen bulb', go:'r:amanita'},
       {t:'No ring and no sac at the base', go:2}]},
     2:{hint:'Cut across the gills of a fresh specimen.',leads:[
@@ -479,7 +479,7 @@ const KEYS = [
   intro:'For large, firm, white-to-brownish mushrooms with a ring, often pushing up through sandy soil or duff in fall and winter. Dig up the whole mushroom: the feature that separates matsutake from its deadly look-alike is underground.',
   icon:'<svg viewBox="0 0 64 64"><path d="M8 26C8 12 56 12 56 26c-4 3-44 3-48 0z" fill="#efe6d2"/><path d="M18 16l4 6M30 12l1 7M42 15l-3 6M24 22l3 3M37 21l-2 4" stroke="#9a6b3f" stroke-width="2.5" stroke-linecap="round"/><path d="M24 28h16l-2 26c0 3-3 5-6 5s-6-2-6-5z" fill="#f6f1e4"/><path d="M22 33c6 4 14 4 20 0l-1 5c-6 3-12 3-18 0z" fill="#e3d6bb"/><path d="M27 43l2 1M34 46l2-1M28 50l2 1M33 53l2-1" stroke="#b07a45" stroke-width="2" stroke-linecap="round"/><path d="M4 50q28-8 56 0" stroke="#c9b48a" stroke-width="2" fill="none"/></svg>',
   couplets:{
-    1:{hint:'Dig the whole mushroom out, deep enough to see the very bottom of the stem.',leads:[
+    1:{hint:'Look at the very bottom of the stem. If it was cut or snapped off, dig up another one whole, deep enough to see the tip. If you can\'t, choose 1a and treat it as Smith\'s amanita.',leads:[
       {t:'Base sits in a cup or sac, or swells into a torpedo-shaped bulb at or below ground level; veil in crumbly, cottony patches rather than a complete ring; stem often wiggles off the cap, leaving a socket', go:'r:smithiana'},
       {t:'Stem widest near the ring or cap, tapering to a narrow, rounded tip below ground', go:2}]},
     2:{hint:'Bend the stem until it breaks.',leads:[
@@ -508,7 +508,7 @@ const KEYS = [
   alert:'Ate a mushroom you\'re not sure of? Call Poison Control at 1-800-222-1222 (US) right away, even if you feel fine. Death cap symptoms are delayed by many hours. Keep any leftovers and scraps for identification.',
   icon:'<svg viewBox="0 0 64 64"><path d="M6 28C6 10 58 10 58 28c-4 3-48 3-52 0z" fill="#a8b37a"/><path d="M10 29q22 4 44 0" stroke="#dfe3c4" stroke-width="2" fill="none"/><path d="M28 30h8l1 20h-10z" fill="#f4f1e6"/><path d="M24 36c5 4 11 4 16 0l-2 4c-4 2-8 2-12 0z" fill="#e9e5d4"/><path d="M22 52c0-6 20-6 20 0 0 5-4 7-10 7s-10-2-10-7z" fill="#f4f1e6" stroke="#c9c2ad" stroke-width="1.5"/></svg>',
   couplets:{
-    1:{hint:'Dig up the whole stem base: the cup often hides underground and breaks off if you cut or pull.',leads:[
+    1:{hint:'Look at the very bottom of the stem. The cup often hides underground and stays behind when a mushroom is cut or pulled, so if the base is missing, dig up another one whole.',leads:[
       {t:'Base sits in a distinct cup or sac of tissue', go:2},
       {t:'No sac: base is a bulb with rings of warts, a collar-like rim, or only scattered fragments', go:6}]},
     2:{leads:[
