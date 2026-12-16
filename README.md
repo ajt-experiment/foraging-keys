@@ -1,4 +1,4 @@
-# Forager's key
+# Foraging Keys
 
 Step-by-step dichotomous keys for identifying West Coast mushrooms: chanterelles, king boletes, morels, candy caps, blewits, milk caps, brittlegills and amanitas. A "Where do I start?" screen sends you to the right key.
 
