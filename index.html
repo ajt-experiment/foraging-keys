@@ -341,10 +341,10 @@ const KEYS = [
 {
   id:'candycaps', title:'Candy caps', latin:'Lactarius rubidus & rufulus',
   sub:'Northern and southern candy caps, plus deadly Galerina and other milk caps',
-  intro:'For small orange-brown mushrooms on the forest floor in winter. Check every single mushroom: look-alikes, including deadly ones, often end up mixed into a basket of candy caps.',
+  intro:'For small orange-brown mushrooms on the forest floor in winter. Check every single mushroom: look-alikes, **including deadly ones**, often end up mixed into a basket of candy caps.',
   icon:'<svg viewBox="0 0 64 64"><path d="M6 24c0-10 52-10 52 0-6 6-46 6-52 0z" fill="#b5541f"/><circle cx="32" cy="20" r="4" fill="#8a3c14"/><path d="M10 25q22 6 44 0" stroke="#e8b48a" stroke-width="2" fill="none"/><path d="M28 28h8l2 30H26z" fill="#c9733d"/><circle cx="42" cy="30" r="2.5" fill="#f2efe6"/><circle cx="46" cy="35" r="2" fill="#f2efe6"/></svg>',
   couplets:{
-    1:{hint:'Cut across the gills of a fresh, moist specimen and watch for a few seconds.',leads:[
+    1:{hint:'Make a shallow slice across the gills of a fresh, moist specimen and watch for a few seconds.',leads:[
       {t:'Gills or flesh bleed a liquid (latex) when cut', go:3},
       {t:'No liquid at all', go:2}]},
     2:{leads:[
@@ -363,7 +363,7 @@ const KEYS = [
   results:{
     galerina:{name:'Deadly galerina',sci:'Galerina marginata',v:'deadly',t:'Contains amatoxins, the same liver-destroying toxins as the death cap. A small brown mushroom on wood that turns up in candy cap baskets. No latex and a brown spore print give it away.'},
     nolatex:{name:'Not a candy cap',sci:'',v:'other',t:'Fresh candy caps always bleed latex. If you can\'t see latex on fresh, moist specimens, don\'t count it as a candy cap. Small brown look-alikes include deadly Galerina.'},
-    otherlactarius:{name:'Other milk caps',sci:'Lactarius species',v:'avoid',t:'Not a candy cap. Many milk caps are peppery-hot or upset the stomach. Lactarius xanthogalactus, for one, has a faintly zoned cap and latex that turns yellow.'},
+    otherlactarius:{name:'Other milk caps',sci:'Lactarius species',v:'avoid',t:'Not a candy cap. Many milk caps are peppery-hot or upset the stomach. Lactarius xanthogalactus, for one, has a faintly zoned cap and latex that turns yellow. The milk cap key can help name it.',next:'lactarius'},
     rubidus:{name:'Candy cap',sci:'Lactarius rubidus',v:'edible',t:'The northern candy cap, formerly Lactarius fragilis var. rubidus. The prized one: dried, it smells powerfully of maple syrup, and it flavors desserts and savory dishes alike.'},
     rufulus:{name:'Southern candy cap',sci:'Lactarius rufulus',v:'edible',t:'Also called the rufous candy cap. Bigger, redder and much less fragrant, growing only with oaks. Edible, but far less valued.'}
   },
