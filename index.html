@@ -41,6 +41,7 @@ header p{margin:0;opacity:.85;flex-basis:100%}
 .kc[data-k=start]{grid-column:1/-1;background:light-dark(#fbf0dc,#2c2616)}
 .kc[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .kc svg{flex:none;width:64px;height:64px}
+.kc svg.skull{width:52px;height:52px;margin-left:auto}
 .kc h3{font-size:20px}
 .kc span{color:var(--mute);font-size:14px;display:block;margin-top:4px}
 </style>
@@ -459,7 +460,7 @@ const KEYS = [
   note:'Russula identification is notoriously hard. Treat anything short of a clear shrimp russula as unidentified.'
 },
 {
-  id:'amanitas', title:'Amanitas', latin:'Amanita',
+  id:'amanitas', title:'Amanitas', latin:'Amanita', danger:true,
   sub:'Know them to avoid them: death cap, destroying angel and 10 more',
   intro:'White-gilled mushrooms (the gills are sometimes cream or pale yellowish) with a white spore print, whose stem base sits in a cup or bulb, often with a ring and with patches or warts on the cap. **None of them are to be eaten: this key is for recognizing them.** Young amanitas start out as egg-like buttons that look like puffballs, so slice anything puffball-like from top to bottom. An amanita egg shows the outline of a cap and gills inside, and a true puffball is solid and uniform all the way through.',
   alert:'Ate a mushroom you\'re not sure of? Call Poison Control at 1-800-222-1222 (US) right away, even if you feel fine. Death cap symptoms are delayed by many hours. Keep any leftovers and scraps for identification.',
@@ -555,8 +556,9 @@ function gloss(text){
 }
 
 /* ============ DRAW ============ */
+const SKULL = '<svg class="skull" viewBox="0 0 64 64" role="img" aria-label="Poisonous"><g fill="#c62828"><g transform="rotate(40 32 44)"><rect x="8" y="41" width="48" height="6" rx="3"/><circle cx="8" cy="40" r="4"/><circle cx="8" cy="48" r="4"/><circle cx="56" cy="40" r="4"/><circle cx="56" cy="48" r="4"/></g><g transform="rotate(-40 32 44)"><rect x="8" y="41" width="48" height="6" rx="3"/><circle cx="8" cy="40" r="4"/><circle cx="8" cy="48" r="4"/><circle cx="56" cy="40" r="4"/><circle cx="56" cy="48" r="4"/></g><circle cx="32" cy="24" r="17"/><rect x="23" y="32" width="18" height="12" rx="3"/></g><g fill="var(--card)"><circle cx="25" cy="24" r="5"/><circle cx="39" cy="24" r="5"/><path d="M32 29l-3 5h6z"/><rect x="27.5" y="39" width="2" height="5"/><rect x="34.5" y="39" width="2" height="5"/></g></svg>';
 function drawLib(){
-  $('lib').innerHTML = KEYS.map(k => `<button class="kc" data-k="${k.id}" aria-current="${k.id===state.key}">${k.icon}<div><h3>${esc(k.title)}</h3><span><i>${esc(k.latin)}</i> · ${esc(k.sub)}</span></div></button>`).join('');
+  $('lib').innerHTML = KEYS.map(k => `<button class="kc" data-k="${k.id}" aria-current="${k.id===state.key}">${k.icon}<div><h3>${esc(k.title)}</h3><span><i>${esc(k.latin)}</i> · ${esc(k.sub)}</span></div>${k.danger?SKULL:''}</button>`).join('');
 }
 
 function drawRun(){
