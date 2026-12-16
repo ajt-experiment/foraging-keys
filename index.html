@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foraging Keys</title>
-<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, black trumpets and yellowfoot, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills, matsutake and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
+<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, black trumpets and yellowfoot, field mushrooms, honey mushrooms, webcaps, inky caps, oysters, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills, matsutake and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -33,10 +33,11 @@ header p{margin:0;opacity:.85;flex-basis:100%}
   <h1>Foraging Keys</h1>
   <p>Step-by-step dichotomous keys: pick the description that fits, two choices at a time.</p>
 </div></header>
-<div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Where do I start?” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
+<div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Start here” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
 
 <style>
 #libh{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+#libg{grid-column:1/-1;font-size:22px;margin:10px 0 -2px}
 #lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-block:22px}
 .kc{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:44px}
 .kc[data-k=start]{grid-column:1/-1;background:light-dark(#fbf0dc,#2c2616)}
@@ -124,7 +125,7 @@ footer{color:var(--mute);font-size:14px;padding-bottom:30px}
    ============================================================ */
 const KEYS = [
 {
-  id:'start', title:'Where do I start?', latin:'Pick the right key',
+  id:'start', title:'Start here', latin:'or jump to a genus below if you know it',
   sub:'A few quick questions that send you to the right key',
   intro:'Not sure which key fits your mushroom? Answer these and you\'ll be handed off to the right one. Before you start, dig the whole mushroom up, base and all: loosen the soil around it with a knife or trowel and lift it out. Don\'t cut or snap it off at the ground. The bottom of the stem is how you rule out deadly amanitas.',
   icon:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e8902a"/><path d="M32 14l6 18-6 18-6-18z" fill="#fffdf7"/><path d="M32 32l6 0-6 18z" fill="#1b261d" opacity=".25"/><circle cx="32" cy="32" r="3" fill="#1b261d"/></svg>',
@@ -140,7 +141,7 @@ const KEYS = [
       {t:'Thin, sharp-edged true gills that peel away from the cap flesh like pages of a book', go:4}]},
     4:{hint:'Look at the very bottom of the stem. If it was cut or broken off, go back and dig up another one whole. If you can\'t, choose 4a and treat it as a possible Amanita.',leads:[
       {t:'Base sitting in a cup or sac, or swollen into a bulb (warty, rimmed or torpedo-shaped)', go:'r:amanitas'},
-      {t:'Stem base plain or tapering', go:9}]},
+      {t:'Stem base plain or tapering', go:11}]},
     5:{hint:'Make a shallow slice across the gills of a fresh specimen.',leads:[
       {t:'Gills bleed latex', go:6},
       {t:'No latex', go:7}]},
@@ -152,13 +153,34 @@ const KEYS = [
       {t:'Stem fibrous, bending or tearing into strings', go:8}]},
     8:{leads:[
       {t:'Fleshy, violet to lilac (or faded tan) mushroom in leaf litter, compost or mulch', go:'r:blewits'},
-      {t:'None of the above', go:'r:none'}]},
+      {t:'Not violet or lilac', go:16}]},
     9:{leads:[
       {t:'Ring or thick sheath on the stem', go:10},
       {t:'No ring', go:5}]},
     10:{hint:'Sniff the gills or a freshly cut cap.',leads:[
       {t:'Large and very firm; strong spicy, cinnamon-like smell; stem tapering to a narrow base', go:'r:matsutake'},
-      {t:'No spicy smell', go:'r:ringed'}]}
+      {t:'No spicy smell', go:14}]},
+    11:{leads:[
+      {t:'Growing from wood: a stump, log, living tree or buried roots', go:12},
+      {t:'Growing from the ground', go:9}]},
+    12:{leads:[
+      {t:'Stem off to one side or missing; caps shelf- or fan-shaped', go:'r:oysters'},
+      {t:'Central stem', go:13}]},
+    13:{leads:[
+      {t:'Gills dissolve into black ink with age, or caps dusted with glittery flecks', go:'r:inkycaps'},
+      {t:'Gills do not dissolve; often in tight clusters', go:'r:armillaria'}]},
+    14:{leads:[
+      {t:'Gills free, pale or pink when young and turning chocolate brown; spore print chocolate brown', go:'r:agaricus'},
+      {t:'Gills not turning chocolate brown', go:15}]},
+    15:{leads:[
+      {t:'Gills dissolve into black ink with age; tall shaggy white cap', go:'r:inkycaps'},
+      {t:'Gills do not dissolve', go:'r:ringed'}]},
+    16:{hint:'Look under the cap of a young one, and take a spore print on white paper.',leads:[
+      {t:'Cobweb-like threads between the cap edge and stem on young ones; rusty brown spore print', go:'r:cortinarius'},
+      {t:'No cobweb veil and no rusty spore print', go:17}]},
+    17:{leads:[
+      {t:'Gills dissolve into black ink with age', go:'r:inkycaps'},
+      {t:'None of the above', go:'r:none'}]}
   },
   results:{
     morels:{name:'Use the morels key',sci:'',v:'go',t:'Pitted caps point to morels, and wrinkled or brain-like ones to false morels. The morels key starts with the slice test that tells them apart.',next:'morels'},
@@ -170,6 +192,11 @@ const KEYS = [
     russula:{name:'Use the brittlegill key',sci:'',v:'go',t:'A chalky, snapping stem and no latex mean a russula.',next:'russula'},
     blewits:{name:'Use the blewit key',sci:'',v:'go',t:'Purple tones in litter or compost point to blewits. The key starts with the spore print that rules out poisonous purple look-alikes.',next:'blewits'},
     matsutake:{name:'Use the matsutake key',sci:'',v:'go',t:'A firm, ringed mushroom with a spicy smell points to matsutake. The key starts by ruling out deadly Smith\'s amanita.',next:'matsutake'},
+    oysters:{name:'Use the oyster key',sci:'',v:'go',t:'Shelf-like mushrooms on wood point to oysters and their look-alikes, including toxic angel wings.',next:'oysters'},
+    inkycaps:{name:'Use the inky cap key',sci:'',v:'go',t:'Gills that dissolve into ink point to inky caps and the shaggy mane.',next:'inkycaps'},
+    armillaria:{name:'Use the honey mushroom key',sci:'',v:'go',t:'Clustered gilled mushrooms on wood: the honey mushroom key sorts them by spore print, ruling out deadly Galerina, jack-o\'-lantern and sulfur tuft.',next:'armillaria'},
+    agaricus:{name:'Use the field mushroom key',sci:'',v:'go',t:'Free gills turning chocolate brown and a ring point to Agaricus. The key screens out the common yellow stainers.',next:'agaricus'},
+    cortinarius:{name:'Use the webcap key',sci:'',v:'go',t:'A cobweb veil and rusty spores mean Cortinarius. Some webcaps are deadly; the key is for recognizing them.',next:'cortinarius'},
     ringed:{name:'Check the Amanita key',sci:'',v:'go',t:'Ringed mushrooms without a spicy smell aren\'t covered by their own key yet. Amanitas often have a ring, and their cup can break off or stay buried, so rule them out first.',next:'amanitas'},
     none:{name:'None of these keys fits yet',sci:'',v:'other',t:'Your mushroom belongs to a group the app doesn\'t cover yet. Compare photos on iNaturalist or bring it to a local mycological society identification table.'}
   },
@@ -530,6 +557,174 @@ const KEYS = [
   note:'Smith\'s amanita gives itself away underground, so always dig up the whole stem. Confirm the spicy smell and the tapering stem on every single mushroom.'
 },
 {
+  id:'agaricus', title:'Field mushrooms', latin:'Agaricus',
+  sub:'Meadow, horse and prince mushrooms, plus the common yellow stainers',
+  intro:'For mushrooms with free gills that start pale or pink and turn chocolate brown, a ring on the stem and no cup at the base. California\'s two most common Agaricus are both yellow stainers that upset most people\'s stomachs, so the scratch-and-sniff test matters.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M8 30C8 12 56 12 56 30z" fill="#f1ece0"/><path d="M20 18l3 3M32 15v4M44 18l-3 3" stroke="#a88f6a" stroke-width="2" stroke-linecap="round"/><path d="M10 30h44c-3 4-41 4-44 0z" fill="#6b4434"/><path d="M27 32h10l1 24H26z" fill="#f6f2e8"/><path d="M23 38c6 3 12 3 18 0l-1 3c-5 2-11 2-16 0z" fill="#e6dfcf"/><path d="M26 54l2-3M36 54l-1-3" stroke="#e8c21a" stroke-width="3" stroke-linecap="round"/></svg>',
+  couplets:{
+    1:{hint:'Look at the very bottom of the stem and at the color of mature gills.',leads:[
+      {t:'Base sits in a cup or sac, or the gills stay white even when mature', go:'r:amanita'},
+      {t:'No cup; gills darken with age', go:2}]},
+    2:{leads:[
+      {t:'Gills turning greenish; spore print green; large parasol-like cap with brown scales; often in lawns', go:'r:chlorophyllum'},
+      {t:'Gills pale or pink when young, turning chocolate brown; spore print chocolate brown', go:3}]},
+    3:{hint:'Scratch the cap edge and nick the stem base with a fingernail, then sniff the cut right away. Use a young, fresh one: older ones can lose both reactions.',leads:[
+      {t:'Bright chrome-yellow where scratched or cut, fading after a few minutes; and/or an unpleasant smell like phenol, ink, creosote or library paste', go:'r:stainer'},
+      {t:'No yellowing, or slow pale yellowing with a sweet almond or anise smell', go:4}]},
+    4:{leads:[
+      {t:'Large; cap covered in golden-brown to brown scales; stem shaggy below the ring; strong almond smell', go:'r:augustus'},
+      {t:'Cap white to cream, smooth or finely fibrous', go:5}]},
+    5:{leads:[
+      {t:'Larger, cream to pale yellowish cap; sweet anise or almond smell', go:'r:arvensis'},
+      {t:'Smaller, white cap; young gills bright pink from the start; pleasant mushroomy smell; in lawns and pastures; thin ring that tears like tissue', go:'r:campestris'}]}
+  },
+  results:{
+    amanita:{name:'Possible Amanita',sci:'Amanita species',v:'deadly',t:'Agaricus never has a cup at the base, and its gills always darken to chocolate brown. White gills or a cup point to Amanita.',next:'amanitas'},
+    chlorophyllum:{name:'Green-spored parasol',sci:'Chlorophyllum molybdites',v:'toxic',t:'A common poisonous lawn mushroom in California. The greenish gills and green spore print set it apart from every Agaricus.'},
+    stainer:{name:'Yellow-staining Agaricus',sci:'Agaricus xanthodermus, A. californicus, A. deardorffensis',v:'toxic',t:'The most common Agaricus in California parks, yards and woods. A. xanthodermus stains bright yellow at the stem base; A. californicus yellows only faintly and has a weak phenol smell; A. deardorffensis has a dark, streaky cap and smells strongly of creosote. All upset most people\'s stomachs.'},
+    augustus:{name:'The prince',sci:'Agaricus augustus',v:'edible',t:'One of the largest Agaricus, with a scaly golden-brown cap, a shaggy stem and a strong almond smell. Its shaggy stem and almond smell separate it from the poisonous yellow stainers of similar size.'},
+    arvensis:{name:'Horse mushroom',sci:'Agaricus arvensis',v:'edible',t:'A cream-capped Agaricus with a sweet anise smell. Much less common in California than the yellow stainers, which can look similar once their smell fades with age.'},
+    campestris:{name:'Meadow mushroom',sci:'Agaricus campestris',v:'edible',t:'The classic lawn and pasture mushroom, with bright pink young gills and a pleasant smell. Poisonous A. californicus now outnumbers it in many California areas and can even grow in the same fairy rings.'}
+  },
+  note:'In older Agaricus the yellowing and the smell can fade, so judge from young, fresh mushrooms.'
+},
+{
+  id:'armillaria', title:'Honey mushrooms', latin:'Armillaria',
+  sub:'Honey mushrooms and the clustered wood mushrooms often mistaken for them',
+  intro:'For clusters of mushrooms growing from stumps, logs, tree bases or buried roots. The single most useful test is a spore print: honey mushrooms drop white spores, while their most dangerous look-alike, deadly Galerina, drops rusty brown ones.',
+  icon:'<svg viewBox="0 0 64 64"><g fill="#c79a4a"><path d="M4 26C4 14 26 14 26 26c-3 2-19 2-22 0z"/><path d="M22 18C22 6 46 6 46 18c-3 2-21 2-24 0z"/><path d="M38 28C38 16 60 16 60 28c-3 2-19 2-22 0z"/></g><g fill="#5a3a22"><circle cx="15" cy="20" r="1.2"/><circle cx="34" cy="11" r="1.2"/><circle cx="49" cy="22" r="1.2"/></g><g fill="#efe4c8"><path d="M13 27h5l4 28h-8z"/><path d="M31 19h5l-2 36h-6z"/><path d="M46 29h5l-7 26h-6z"/></g><path d="M12 33h8M29 25h8M45 35h7" stroke="#fff" stroke-width="2"/><path d="M6 58h52" stroke="#6b4a2e" stroke-width="4" stroke-linecap="round"/></svg>',
+  couplets:{
+    1:{hint:'Take a spore print: set a cap gills-down on white paper for a few hours. You can also look for spore dust on caps lower in the cluster.',leads:[
+      {t:'Spore print white to cream', go:2},
+      {t:'Spore print colored: brown, rusty, orange-brown, purple-brown or black', go:5}]},
+    2:{leads:[
+      {t:'Orange to olive-orange throughout; gills orange and running down the stem; no ring', go:'r:omphalotus'},
+      {t:'Cap honey-yellow to brown, not bright orange', go:3}]},
+    3:{leads:[
+      {t:'Stem off to one side or missing; caps shelf- or fan-shaped', go:'r:tooyster'},
+      {t:'Central stem with a ring; gills whitish, staining reddish-brown with age; cap often with tiny dark hairs or scales at the center; stems fused at the base', go:'r:honey'}]},
+    5:{leads:[
+      {t:'Spore print rusty brown to orange-brown', go:6},
+      {t:'Spore print purple-brown to black', go:7}]},
+    6:{leads:[
+      {t:'Small (cap usually under 5 cm); smooth brown cap, often sticky; thin stem with a ring; gills yellowish-brown turning rusty', go:'r:galerina'},
+      {t:'Larger; cap yellow, orange or orange-brown, dry and often scaly or fibrous', go:'r:gymnopilus'}]},
+    7:{leads:[
+      {t:'Gills dissolving into black ink as they age, or caps dusted with glittery flecks', go:'r:toinky'},
+      {t:'Gills not dissolving', go:8}]},
+    8:{leads:[
+      {t:'Gills sulfur-yellow to greenish-yellow before darkening; cap sulfur-yellow with an orange-brown center', go:'r:sulfurtuft'},
+      {t:'Gills pale then gray, never greenish; cap yellow to orange-brown or cinnamon; on conifer wood', go:'r:capnoides'}]}
+  },
+  results:{
+    honey:{name:'Honey mushroom',sci:'Armillaria mellea',v:'edible',t:'Also called oak root fungus: a native parasite that rots the roots of oaks and many other woody plants in California, spreading underground through black, bootlace-like strands (rhizomorphs) you can find under loose bark. Several other Armillaria species also grow in California. Edible when thoroughly cooked, but it upsets some people\'s stomachs.'},
+    omphalotus:{name:'Western jack-o\'-lantern',sci:'Omphalotus olivascens',v:'toxic',t:'Clustered at the base of hardwood stumps or from buried roots, most often with oaks and eucalyptus, from late fall to midwinter. Its gills glow faintly in the dark. Causes severe vomiting and diarrhea.'},
+    tooyster:{name:'Try the oyster key',sci:'',v:'go',t:'Shelf-like caps with an off-center stem or none point to oysters and their look-alikes.',next:'oysters'},
+    galerina:{name:'Deadly galerina',sci:'Galerina marginata',v:'deadly',t:'Contains amatoxins, the same toxins as the death cap. A small brown mushroom of well-decayed wood, sometimes growing near honey mushrooms. Its rusty brown spore print is the giveaway. It can turn up almost any time of year.'},
+    gymnopilus:{name:'Gymnopilus or Pholiota',sci:'Gymnopilus species',v:'avoid',t:'Clustered wood mushrooms with brown spores. Gymnopilus is yellow to orange-brown with a bright orange-brown spore print, and most are bitter. Pholiota usually has a scaly cap and darker brown spores.'},
+    toinky:{name:'Try the inky cap key',sci:'',v:'go',t:'Gills that dissolve into ink, or glittery flecks on the cap, point to inky caps such as the mica cap.',next:'inkycaps'},
+    sulfurtuft:{name:'Sulfur tuft',sci:'Hypholoma fasciculare',v:'toxic',t:'Dense clusters on hardwood or conifer logs and stumps, late fall to midwinter. The yellow gills turn greenish before darkening with purple-brown spores. Very bitter and poisonous.'},
+    capnoides:{name:'Conifer tuft',sci:'Hypholoma capnoides',v:'avoid',t:'Clusters on conifer wood from late fall to midwinter. Separated from sulfur tuft by gray, never greenish gills and a mild taste. Too easy to confuse with sulfur tuft to be worth the risk.'}
+  },
+  note:'Check the spore print of every cluster: deadly Galerina can grow on the same wood.'
+},
+{
+  id:'cortinarius', title:'Webcaps', latin:'Cortinarius', danger:true,
+  sub:'Recognize webcaps by their cobweb veil and rusty spores. Do not eat any.',
+  intro:'For mushrooms on the ground whose young gills are covered by a cobweb-like veil (a cortina), and whose spore print is rusty brown. Cortinarius is the largest genus of gilled mushrooms, and most species can only be named with a microscope or DNA. Some contain orellanine, which destroys the kidneys with no symptoms for days or weeks. **No webcap should be eaten: this key is for recognizing them.**',
+  icon:'<svg viewBox="0 0 64 64"><path d="M8 28C8 10 56 10 56 28c-4 3-44 3-48 0z" fill="#7e5aa6"/><path d="M12 29c6 8 34 8 40 0" stroke="#d8cbe6" stroke-width="1.2" fill="none"/><path d="M14 29l8 8M22 30l4 7M42 30l-4 7M50 29l-8 8M32 31v7" stroke="#e9e1f2" stroke-width="1"/><path d="M27 31h10l3 24c-4 4-12 4-16 0z" fill="#9b7fbf"/><path d="M26 42c4 2 8 2 12 0" stroke="#b5651a" stroke-width="2.5" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Take a spore print on white paper, and look under the cap of a young one for cobwebby threads between the cap edge and the stem.',leads:[
+      {t:'Spore print rusty brown to cinnamon brown', go:2},
+      {t:'Spore print another color', go:9}]},
+    2:{leads:[
+      {t:'Growing on wood: logs, stumps or tree bases', go:'r:onwood'},
+      {t:'Growing on the ground', go:3}]},
+    3:{leads:[
+      {t:'A membranous, skirt-like ring on the stem rather than cobwebby threads', go:'r:caperatus'},
+      {t:'Cobwebby veil on young caps, leaving rusty threads or a faint band on the stem', go:4}]},
+    4:{leads:[
+      {t:'Deep violet all over, gills included; cap dry and finely scaly or velvety; smells faintly of cedar wood', go:'r:violaceus'},
+      {t:'Not deep violet all over', go:5}]},
+    5:{leads:[
+      {t:'Cap and stem lilac, but flesh inside yellow-brown and mottled; fruity, pear-like smell when young, unpleasant when old', go:'r:traganus'},
+      {t:'Not lilac outside with yellow-brown flesh inside', go:6}]},
+    6:{leads:[
+      {t:'Cap slimy or sticky when wet', go:'r:slimy'},
+      {t:'Cap dry', go:7}]},
+    7:{leads:[
+      {t:'Cap and gills reddish-orange to orange-brown or tawny; cap dry and fibrous', go:'r:orange'},
+      {t:'Other colors: brown, tan, gray, white or mixed', go:'r:other'}]},
+    9:{leads:[
+      {t:'Purple or lilac mushroom with a white, pinkish or pinkish-buff spore print', go:'r:toblewit'},
+      {t:'Anything else', go:'r:notcort'}]}
+  },
+  results:{
+    onwood:{name:'Not a webcap',sci:'',v:'go',t:'Webcaps grow from the ground as partners of trees. Brown-spored mushrooms on wood are usually Gymnopilus, Pholiota or deadly Galerina, all covered in the honey mushroom key.',next:'armillaria'},
+    caperatus:{name:'Gypsy mushroom',sci:'Cortinarius caperatus',v:'noeat',t:'An unusual webcap with a true membranous ring instead of a cobweb veil, long placed in its own genus, Rozites. Widespread in northern and mountain forests.'},
+    violaceus:{name:'Violet webcap',sci:'Cortinarius violaceus',v:'noeat',t:'One of the few webcaps you can name in the field: dark violet throughout, with a dry, velvety cap and a cedar-like smell. The gills turn rusty brown as the spores mature. Grows with conifers and hardwoods.'},
+    traganus:{name:'Lilac webcap',sci:'Cortinarius traganus',v:'noeat',t:'Vivid lilac outside but yellow-brown and streaked inside, with a smell that goes from fruity to foul with age. It can also come in brown, whitish or ochre forms.'},
+    slimy:{name:'Slimy webcaps',sci:'Cortinarius',v:'noeat',t:'Webcaps with slimy or sticky caps (and sometimes stems) form several large groups, some with bulbous stem bases. They need a microscope to name.'},
+    orange:{name:'Orange-brown webcaps',sci:'Cortinarius, orellanine group',v:'deadly',t:'The deadly orellanine webcaps look like this: dry, fibrous, reddish orange-brown caps and gills. Orellanine causes kidney failure, with no symptoms for 3 days to 3 weeks. Many harmless-looking orange webcaps are similar, so treat every one as deadly.'},
+    other:{name:'Other webcaps',sci:'Cortinarius',v:'noeat',t:'Hundreds of brownish webcaps grow in California, and most can only be told apart with a microscope or DNA. The cobweb veil and rusty spore print are enough to call it a webcap.'},
+    toblewit:{name:'Try the blewit key',sci:'',v:'go',t:'Purple mushrooms with pale or pinkish spores are blewits or their relatives.',next:'blewits'},
+    notcort:{name:'Not a webcap',sci:'',v:'other',t:'Without a rusty brown spore print, it isn\'t a webcap. Go back to Start here and work through the questions.'}
+  },
+  note:''
+},
+{
+  id:'inkycaps', title:'Inky caps', latin:'Coprinus & relatives',
+  sub:'Shaggy mane, common inky cap and mica cap',
+  intro:'For mushrooms whose gills turn black and dissolve into ink as they age. Several unrelated genera share this trick.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M20 8c0-4 24-4 24 0v30c-6 3-18 3-24 0z" fill="#f1ede4"/><path d="M24 14l3 2M34 12l3 2M28 22l3 2M38 22l2 2M24 30l3 2" stroke="#9c8164" stroke-width="2" stroke-linecap="round"/><path d="M20 38c6 3 18 3 24 0l-2 4c-4 2-16 2-20 0z" fill="#1c1b1f"/><path d="M24 42c0 4-2 6-1 8M40 42c0 4 2 6 1 8M32 43v6" stroke="#1c1b1f" stroke-width="2.5" stroke-linecap="round"/><path d="M29 41h6l1 18h-8z" fill="#f6f3ec"/></svg>',
+  couplets:{
+    1:{leads:[
+      {t:'Gills turn black and dissolve into ink with age', go:2},
+      {t:'Gills never liquefy; they turn greenish, and the spore print is green; white cap with brown scales, often in lawns', go:'r:chlorophyllum'}]},
+    2:{leads:[
+      {t:'Tall, cylindrical white cap covered in shaggy brownish scales; ring low on the stem; lawns, roadsides and disturbed ground', go:'r:shaggy'},
+      {t:'Cap not tall, white and shaggy', go:3}]},
+    3:{leads:[
+      {t:'Gray-brown, smooth to silky cap, egg-shaped then bell-shaped; stockier; low ring zone; in clusters', go:'r:atramentaria'},
+      {t:'Small, tan to orange-brown, finely lined cap dusted with glittery, mica-like flecks; dense clusters on wood or buried roots', go:'r:micaceus'}]}
+  },
+  results:{
+    chlorophyllum:{name:'Green-spored parasol',sci:'Chlorophyllum molybdites',v:'toxic',t:'Common in California lawns, and like the shaggy mane it has a white cap with brown scales. Young ones look like a ball on a stick. Its gills never turn to ink, and its spores are green.'},
+    shaggy:{name:'Shaggy mane',sci:'Coprinus comatus',v:'edible',t:'One of the easiest mushrooms to recognize: a tall, shaggy white column that dissolves into ink from the bottom up. Common in lawns and along roads. Edible, but only if cooked before it starts turning to ink.'},
+    atramentaria:{name:'Common inky cap',sci:'Coprinopsis atramentaria',v:'avoid',t:'Contains coprine, which reacts with alcohol for several days afterward: flushing, nausea and a racing heart. Despite its name, it is uncommon in California.'},
+    micaceus:{name:'Mica cap',sci:'Coprinellus micaceus',v:'avoid',t:'The most common inky cap in California: small orange-brown caps with glittery veil flecks, in tight clusters from wood or buried roots.'}
+  },
+  note:''
+},
+{
+  id:'oysters', title:'Oyster mushrooms', latin:'Pleurotus',
+  sub:'Oysters and the shelf-like look-alikes on wood',
+  intro:'For fan- or shelf-shaped mushrooms with gills, growing from logs, stumps or trees, with a short off-center stem or none at all.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M4 48h56" stroke="#6b4a2e" stroke-width="6" stroke-linecap="round"/><path d="M10 44c-6-16 10-34 30-30 12 3 18 14 14 22-6-4-16-2-22 2-6 4-14 8-22 6z" fill="#b7b0a6"/><path d="M14 44c8-2 14-6 20-10M18 44c8-1 16-5 22-9M24 44c6-2 14-5 20-8" stroke="#ece7dd" stroke-width="1.5" fill="none"/><path d="M16 30c-2-8 6-14 14-13" stroke="#d6d0c6" stroke-width="2" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Take a spore print: set a cap gills-down on dark paper for a few hours.',leads:[
+      {t:'Spore print brown to orange-brown', go:'r:crepidotus'},
+      {t:'Spore print white, cream or pale lilac', go:2}]},
+    2:{leads:[
+      {t:'Pure white and very thin, almost translucent; on conifer wood', go:'r:angelwings'},
+      {t:'Thicker flesh, or not pure white', go:3}]},
+    3:{leads:[
+      {t:'Bright orange and hairy on top; strong unpleasant smell', go:'r:phyllotopsis'},
+      {t:'Not bright orange and hairy', go:4}]},
+    4:{leads:[
+      {t:'Orange to olive-orange, in clusters at the base of oaks or eucalyptus, with a central stem', go:'r:omphalotus'},
+      {t:'White, gray, tan or brown; thick, firm flesh; gills running down to a short off-center stem or none; on hardwood logs and trees', go:'r:oyster'}]}
+  },
+  results:{
+    crepidotus:{name:'Oysterlings',sci:'Crepidotus species',v:'avoid',t:'Small, thin shelf mushrooms on wood with brown spores, which no true oyster has.'},
+    angelwings:{name:'Angel wings',sci:'Pleurocybella porrigens',v:'toxic',t:'Pure white, thin-fleshed shelves on conifer wood, reported south into northern California. Once considered edible, until a 2004 outbreak in Japan hospitalized 59 people and killed 19.'},
+    phyllotopsis:{name:'Mock oyster',sci:'Phyllotopsis nidulans',v:'avoid',t:'An orange, hairy, oyster-shaped shelf with a strong, unpleasant smell. Also called the stinking orange oyster.'},
+    omphalotus:{name:'Western jack-o\'-lantern',sci:'Omphalotus olivascens',v:'toxic',t:'Sometimes mistaken for an orange oyster, but it has a real stem and grows in clusters at the base of oaks and eucalyptus. Causes severe vomiting and diarrhea.'},
+    oyster:{name:'Oyster mushroom',sci:'Pleurotus ostreatus',v:'edible',t:'Robust, thick-fleshed shelves on hardwood, with light-colored spores. Color varies from white to gray, tan or brown, so it is not a reliable feature. “Oyster mushroom” covers several closely related species.'}
+  },
+  note:''
+},
+{
   id:'amanitas', title:'Amanitas', latin:'Amanita', danger:true,
   sub:'Know them to avoid them: death cap, destroying angel and 10 more',
   intro:'White-gilled mushrooms (the gills are sometimes cream or pale yellowish) with a white spore print, whose stem base sits in a cup or bulb, often with a ring and with patches or warts on the cap. **None of them are to be eaten: this key is for recognizing them.** Young amanitas start out as egg-like buttons that look like puffballs, so slice anything puffball-like from top to bottom. An amanita egg shows the outline of a cap and gills inside, and a true puffball is solid and uniform all the way through.',
@@ -628,7 +823,7 @@ function gloss(text){
 /* ============ DRAW ============ */
 const SKULL = '<svg class="skull" viewBox="0 0 64 64" role="img" aria-label="Poisonous"><g fill="#c62828"><g transform="rotate(30 32 47)"><rect x="14" y="44.5" width="36" height="5" rx="2.5"/><circle cx="14" cy="43.5" r="3.5"/><circle cx="14" cy="50.5" r="3.5"/><circle cx="50" cy="43.5" r="3.5"/><circle cx="50" cy="50.5" r="3.5"/></g><g transform="rotate(-30 32 47)"><rect x="14" y="44.5" width="36" height="5" rx="2.5"/><circle cx="14" cy="43.5" r="3.5"/><circle cx="14" cy="50.5" r="3.5"/><circle cx="50" cy="43.5" r="3.5"/><circle cx="50" cy="50.5" r="3.5"/></g></g><g fill="#c62828" stroke="var(--card)" stroke-width="3" paint-order="stroke"><path d="M32 4C22 4 15 11 15 20c0 6 3 10 7 12v6c0 2 1.5 3 3 3h14c1.5 0 3-1 3-3v-6c4-2 7-6 7-12C49 11 42 4 32 4z"/></g><g fill="var(--card)"><ellipse cx="25.5" cy="20" rx="4.5" ry="5"/><ellipse cx="38.5" cy="20" rx="4.5" ry="5"/><path d="M32 26l-2.5 5h5z"/><rect x="27" y="35" width="1.6" height="6"/><rect x="31.2" y="35" width="1.6" height="6"/><rect x="35.4" y="35" width="1.6" height="6"/></g></svg>';
 function drawLib(){
-  $('lib').innerHTML = '<p id="libh">Tap a key to open it. New here? Start with “Where do I start?”</p>' + KEYS.map(k => `<button class="kc" data-k="${k.id}" aria-current="${k.id===state.key}">${k.icon}<div><h3>${esc(k.title)}</h3><span><i>${esc(k.latin)}</i> · ${esc(k.sub)}</span></div>${k.danger?SKULL:''}</button>`).join('');
+  $('lib').innerHTML = '<p id="libh">Not sure what you have? Tap “Start here.” If you already know the genus, jump straight to it.</p>' + KEYS.map((k,i) => (i===1 ? '<h2 id="libg">Jump to a genus</h2>' : '') + `<button class="kc" data-k="${k.id}" aria-current="${k.id===state.key}">${k.icon}<div><h3>${esc(k.title)}</h3><span><i>${esc(k.latin)}</i> · ${esc(k.sub)}</span></div>${k.danger?SKULL:''}</button>`).join('');
 }
 
 function drawRun(){
