@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foraging Keys</title>
-<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills, matsutake and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
+<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, black trumpets and yellowfoot, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills, matsutake and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -206,7 +206,7 @@ const KEYS = [
     omphalotus:{name:'Western jack-o\'-lantern',sci:'Omphalotus olivascens',v:'toxic',t:'The most important chanterelle look-alike in California. Causes severe vomiting and diarrhea. The giveaways are true gills and clustered growth from wood, even when the wood is buried.'},
     hygrophoropsis:{name:'False chanterelle',sci:'Hygrophoropsis aurantiaca',v:'avoid',t:'Not deadly, but it upsets some people\'s stomachs. Separate it by its true, crowded, repeatedly forked gills and soft flesh.'},
     turbinellus:{name:'Scaly vase chanterelle',sci:'Turbinellus floccosus',v:'toxic',t:'Formerly Gomphus floccosus. Causes digestive upset in many people.'},
-    craterellus:{name:'Trumpets and yellowfoot',sci:'Craterellus species',v:'other',t:'Not a Cantharellus. Black trumpets and yellowfoot (winter chanterelle) are close relatives with thin flesh and hollow stems. They need a key of their own.'},
+    craterellus:{name:'Trumpets and yellowfoot',sci:'Craterellus species',v:'go',t:'Not a Cantharellus. Black trumpets and yellowfoot (winter chanterelle) are close relatives with thin flesh and hollow stems. The Craterellus key names them.',next:'craterellus'},
     subalbidus:{name:'White chanterelle',sci:'Cantharellus subalbidus',v:'edible',t:'Firm and heavy, in conifer and mixed forests from California north. Choice edible.'},
     californicus:{name:'Oak chanterelle',sci:'Cantharellus californicus',v:'edible',t:'Partners with oaks in California. Can grow very large and keeps enlarging for weeks. Choice edible.'},
     roseocanus:{name:'Rainbow chanterelle',sci:'Cantharellus roseocanus',v:'edible',t:'Coastal with Sitka spruce, Bishop pine and shore pine, also inland conifers. Choice edible.'},
@@ -214,6 +214,30 @@ const KEYS = [
     formosus:{name:'Pacific golden chanterelle',sci:'Cantharellus formosus',v:'edible',t:'The common commercial chanterelle of the Northwest; in California mostly on the North Coast under Douglas-fir, hemlock and spruce. Choice edible.'}
   },
   note:'The three conifer species overlap a lot and change color with age and rain; some collections can only be named with DNA.'
+},
+{
+  id:'craterellus', title:'Trumpets & yellowfoot', latin:'Craterellus',
+  sub:'California black trumpet, black chanterelle and yellowfoot',
+  intro:'For thin-fleshed chanterelle relatives with hollow stems: black or gray trumpets, and small brown-capped yellowfoot. They blend into leaf litter, so where you find one, look closely for more.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M14 8c10 4 26 4 36 0-2 14-8 22-12 26l-2 22h-8l-2-22C22 30 16 22 14 8z" fill="#2b2a2e"/><ellipse cx="32" cy="8" rx="18" ry="4" fill="#4a4850"/><ellipse cx="32" cy="8" rx="11" ry="2.2" fill="#121114"/><path d="M24 20q8 3 16 0M27 28q5 2 10 0" stroke="#6a6870" stroke-width="1.5" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Run a fingertip across the underside, then try to peel one gill or ridge away.',leads:[
+      {t:'Thin, sharp-edged true gills that peel away from the cap like pages of a book', go:'r:gilled'},
+      {t:'Underside smooth, wrinkled or with blunt, vein-like ridges that are part of the cap; flesh thin; stem hollow', go:2}]},
+    2:{leads:[
+      {t:'Cap brown to yellow-brown; stem yellow to orange-yellow and hollow; underside with blunt, widely spaced, forking ridges, paler than the cap; small; on moss and rotten wood under conifers, especially western hemlock; midwinter', go:'r:yellowfoot'},
+      {t:'Gray to black all over', go:3}]},
+    3:{leads:[
+      {t:'Tube-shaped when young, opening into a funnel or trumpet; outside smooth to slightly wrinkled; usually in dense clusters; winter and spring', go:'r:trumpet'},
+      {t:'Funnel-shaped from the start, never tube-shaped; outside with prominent folds or vein-like ridges; bluish-gray to black; fruity, cheesy smell; scattered under oaks and tanoak', go:'r:atrocinereus'}]}
+  },
+  results:{
+    gilled:{name:'Not a Craterellus',sci:'',v:'other',t:'True gills rule out the trumpets. The chanterelle key checks for gilled look-alikes such as the jack-o\'-lantern and false chanterelle.',next:'chanterelles'},
+    yellowfoot:{name:'Yellowfoot (winter chanterelle)',sci:'Craterellus tubaeformis (western population)',v:'edible',t:'Peaks in January and February. DNA shows the western yellowfoot differs from the European and eastern ones and likely needs its own name. Edible and excellent.'},
+    trumpet:{name:'California black trumpet',sci:'Craterellus calicornucopioides',v:'edible',t:'Named in 2015; long called by the European name C. cornucopioides. With oaks, tanoak and madrone as well as conifers. Hunters describe searching for it as looking for small black holes in the ground. A pale yellow form turns up occasionally. Choice edible.'},
+    atrocinereus:{name:'California black chanterelle',sci:'Craterellus atrocinereus',v:'edible',t:'Named in 2015; once called C. cinereus. Edible, but rare: known from only about 30 to 50 sites from Santa Cruz County into Oregon, and on the IUCN Red List. Consider photographing it and leaving it be.'}
+  },
+  note:'Where there is one trumpet there are usually more, but check each mushroom you pick.'
 },
 {
   id:'porcini', title:'King boletes', latin:'Boletus edulis group',
