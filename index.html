@@ -167,7 +167,7 @@ const KEYS = [
       {t:'Underside has true gills: thin, sharp-edged, blade-like plates that can be peeled away from the cap flesh', go:2},
       {t:'Underside smooth, wrinkled, or with blunt, shallow, forked ridges (false gills) that run down the stem and can\'t be peeled away cleanly', go:3}]},
     2:{leads:[
-      {t:'In tight clusters from wood, stumps or buried roots, often at the base of oaks; bright orange to olive-orange throughout', go:'r:omphalotus'},
+      {t:'In tight clusters from wood, stumps or buried roots, often at the base of oaks or eucalyptus; dull orange to orange-brown with olive tones', go:'r:omphalotus'},
       {t:'Single or scattered on woody debris or conifer litter; cap soft and felty; gills crowded and forked again and again; stem thin', go:'r:hygrophoropsis'}]},
     3:{leads:[
       {t:'Shaped like a deep hollow vase or trumpet with coarse orange-red scales on top; underside wrinkled and pale', go:'r:turbinellus'},
@@ -186,7 +186,7 @@ const KEYS = [
       {t:'Ridges not brighter than the cap', go:8}]},
     8:{leads:[
       {t:'Cap bright yellow with a wavy margin; ridges and stem clearly paler, almost whitish; stem base sometimes bulbous', go:'r:cascadensis'},
-      {t:'Cap yellow-orange to dull orange, often with fine ochre-brown scales; cap, ridges and stem much the same color', go:'r:formosus'}]}
+      {t:'Cap yellow-orange to salmon, often with fine ochre-brown scales; ridges often tinged pinkish; stem slender', go:'r:formosus'}]}
   },
   results:{
     omphalotus:{name:'Western jack-o\'-lantern',sci:'Omphalotus olivascens',v:'toxic',t:'The most important chanterelle look-alike in California. Causes severe vomiting and diarrhea. The giveaways are true gills and clustered growth from wood, even when the wood is buried.'},
@@ -232,23 +232,23 @@ const KEYS = [
       {t:'Spring to early summer, often right after morel season, in mountain pine and fir forests; cap reddish to orange-brown, often half-buried in duff', go:'r:rexveris'},
       {t:'Fall and winter after the rains, in coastal or lowland forests', go:9}]},
     9:{leads:[
-      {t:'Cap very dark brown to nearly black, dusted with a whitish bloom when young; stem fairly even; with tanoak, madrone and other mixed hardwoods', go:'r:regineus'},
+      {t:'Cap very dark brown to nearly black, dusted with a whitish bloom when young; stem fairly even; in mixed hardwood and conifer forests', go:'r:regineus'},
       {t:'Cap without a whitish bloom', go:10}]},
     10:{leads:[
-      {t:'Cap dark brown and streaked with fine radial fibers (fibrillose); stem brownish with a coarse net; with conifers in northern California and the Northwest', go:'r:fibrillosus'},
+      {t:'Cap brown to dark brown, wrinkled and finely fibrous (fibrillose); stem pale brown with a net and a white, pinched base; in mixed coastal forests of northern California', go:'r:fibrillosus'},
       {t:'Cap smooth to wrinkled, tan to reddish-brown, its edge slightly overhanging the pores; stem often massive and club-shaped; mostly under Bishop and Monterey pine near the coast', go:'r:grandedulis'}]}
   },
   results:{
     notbolete:{name:'Not a bolete',sci:'',v:'other',t:'Gills, ridges or teeth mean you need a different key. Orange and yellow ridges: try the chanterelle key.',next:'chanterelles'},
-    redblue:{name:'Red-pored or blue-staining bolete',sci:'Rubroboletus, Suillellus and relatives',v:'toxic',t:'Not porcini. Several West Coast red-pored, blue-staining boletes cause serious digestive poisoning. Leave them out of the basket.'},
+    redblue:{name:'Red-pored or blue-staining bolete',sci:'Rubroboletus, Suillellus and relatives',v:'toxic',t:'Not porcini. Several West Coast red-pored, blue-staining boletes cause serious digestive poisoning, and one red-pored bolete was linked to a death in Oregon. Leave them out of the basket.'},
     suillus:{name:'Slippery jacks',sci:'Suillus species',v:'other',t:'Not porcini. Common under pines; edibility varies by species, and some upset stomachs.'},
-    leccinum:{name:'Scaber stalks',sci:'Leccinum species',v:'avoid',t:'Not porcini. Some, especially orange-capped ones, have made people sick.'},
+    leccinum:{name:'Scaber stalks',sci:'Leccinum species',v:'avoid',t:'Not porcini. Many field guides call them edible, but poison centers have recorded repeated digestive poisonings from several species, orange-capped ones included.'},
     butter:{name:'Butter boletes',sci:'Butyriboletus and relatives',v:'other',t:'Not porcini. Several California species, some bruising blue. They need a key of their own.'},
     tylopilus:{name:'Bitter bolete',sci:'Tylopilus species',v:'avoid',t:'Not dangerous, but one in the pan makes the whole dish inedibly bitter.'},
     barrowsii:{name:'White king bolete',sci:'Boletus barrowsii',v:'edible',t:'Pale-capped porcini under ponderosa pine and live oak, more common in central and southern California and the Southwest. Choice edible.'},
     rexveris:{name:'Spring king',sci:'Boletus rex-veris',v:'edible',t:'Under pines and firs in the mountains, roughly 3,000 to 7,000 ft, as the morels finish. Choice edible.'},
     regineus:{name:'Queen bolete',sci:'Boletus regineus',v:'edible',t:'The dark, frosted porcini of mixed hardwood forests, fruiting soon after the first fall rains. Choice edible.'},
-    fibrillosus:{name:'Fib king',sci:'Boletus fibrillosus',v:'edible',t:'Northern California and the Northwest under conifers. Edible and good.'},
+    fibrillosus:{name:'Fib king',sci:'Boletus fibrillosus',v:'edible',t:'A fall porcini of mixed coastal forests, first described from Mendocino County. Edible, though rated below the king bolete.'},
     grandedulis:{name:'California king bolete',sci:'Boletus edulis var. grandedulis',v:'edible',t:'The classic coastal porcini. Can grow enormous; pores turn brown to cinnamon in age. Often full of fly larvae. Choice edible.'}
   },
   note:'Porcini are among the safer edibles once the red-pored and blue-staining boletes are ruled out, but always check for larvae and cook well.'
@@ -282,7 +282,7 @@ const KEYS = [
       {t:'Not on a burn', go:8}]},
     8:{leads:[
       {t:'In landscaping, wood chips, gardens or disturbed ground in towns', go:'r:importuna'},
-      {t:'In natural mountain forest away from fires, in spring around snowmelt', go:'r:montane'}]}
+      {t:'In natural mountain forest away from fires, in spring', go:'r:montane'}]}
   },
   results:{
     falsemorel:{name:'False morel',sci:'Gyromitra or Verpa',v:'deadly',t:'Gyromitra contain gyromitrin, which can damage the liver and nervous system and has caused deaths. Verpa (thimble morel) poisons some people. The slice test is the surest way to tell them from true morels.'},
@@ -290,7 +290,7 @@ const KEYS = [
     rufobrunnea:{name:'Blushing morel',sci:'Morchella rufobrunnea',v:'edible',t:'Young caps grayish with pale ridges, maturing yellowish and blushing where touched. A coastal California landscaping morel that can fruit outside the usual spring season. Edible when thoroughly cooked.'},
     americana:{name:'Yellow morel',sci:'Morchella americana',v:'edible',t:'Formerly M. esculentoides. Riparian woods and orchards. Edible when thoroughly cooked.'},
     tomentosa:{name:'Gray fuzzy-foot morel',sci:'Morchella tomentosa',v:'edible',t:'A burn morel that starts out velvety gray to black. Edible when thoroughly cooked.'},
-    burn:{name:'Burn morels',sci:'Morchella sextelata, M. septimelata, M. exuberans, M. capitata',v:'edible',t:'Several look-alike black morels that flush after fires. Telling them apart takes DNA. Edible when thoroughly cooked.'},
+    burn:{name:'Burn morels',sci:'Morchella sextelata, M. eximia, M. exuberans',v:'edible',t:'Several look-alike black morels that flush after fires. Telling them apart takes DNA. M. eximia was published as M. septimelata, and M. exuberans as M. capitata. Edible when thoroughly cooked.'},
     importuna:{name:'Landscape morel',sci:'Morchella importuna',v:'edible',t:'A black morel of wood chips and gardens, with neat ladder-like pits. Edible when thoroughly cooked, but avoid chips that may be treated or sprayed.'},
     montane:{name:'Natural black morels',sci:'Morchella snyderi, M. brunnea',v:'edible',t:'The non-burn black morels of western mountain forests. The two species need a microscope or DNA to separate. Edible when thoroughly cooked.'}
   },
@@ -321,7 +321,7 @@ const KEYS = [
   results:{
     galerina:{name:'Deadly galerina',sci:'Galerina marginata',v:'deadly',t:'Contains amatoxins, the same liver-destroying toxins as the death cap. A small brown mushroom on wood that turns up in candy cap baskets. No latex and a brown spore print give it away.'},
     nolatex:{name:'Not a candy cap',sci:'',v:'other',t:'Fresh candy caps always bleed latex. If you can\'t see latex on fresh, moist specimens, don\'t count it as a candy cap. Small brown look-alikes include deadly Galerina.'},
-    otherlactarius:{name:'Other milk caps',sci:'Lactarius species',v:'avoid',t:'Not a candy cap. Many milk caps are peppery-hot or upset the stomach. Lactarius xanthogalactus, for one, has a zoned cap and latex that turns yellow.'},
+    otherlactarius:{name:'Other milk caps',sci:'Lactarius species',v:'avoid',t:'Not a candy cap. Many milk caps are peppery-hot or upset the stomach. Lactarius xanthogalactus, for one, has a faintly zoned cap and latex that turns yellow.'},
     rubidus:{name:'Candy cap',sci:'Lactarius rubidus',v:'edible',t:'The northern candy cap, formerly Lactarius fragilis var. rubidus. The prized one: dried, it smells powerfully of maple syrup, and it flavors desserts and savory dishes alike.'},
     rufulus:{name:'Southern candy cap',sci:'Lactarius rufulus',v:'edible',t:'Also called the rufous candy cap. Bigger, redder and much less fragrant, growing only with oaks. Edible, but far less valued.'}
   },
@@ -338,7 +338,7 @@ const KEYS = [
       {t:'Spore print white, pale pinkish or pinkish-buff', go:3}]},
     2:{leads:[
       {t:'Young caps with a cobweb-like veil between cap edge and stem, often leaving rusty fibers on the stem; medium to large', go:'r:cortinarius'},
-      {t:'Small and slender; silky lilac cap with a pointed center; earthy or green-corn smell', go:'r:inocybe'}]},
+      {t:'Small and slender; silky lilac cap with a raised, often brownish center, fading to straw or tan; strong, unpleasant (spermatic) smell', go:'r:inocybe'}]},
     3:{leads:[
       {t:'Spore print pure white', go:4},
       {t:'Spore print pale pinkish to pinkish-buff', go:5}]},
@@ -384,7 +384,7 @@ const KEYS = [
       {t:'Cap yellow to ochre with faint concentric bands, sticky; stem with darker sunken spots; flesh very peppery; often under oaks', go:'r:alnicola'},
       {t:'Cap not yellow; stem not spotted', go:7}]},
     7:{hint:'Dab some latex onto a white tissue and watch for a minute.',leads:[
-      {t:'Latex turns yellow quickly; cap orange to reddish-brown, usually zoned', go:'r:xanthogalactus'},
+      {t:'Latex turns yellow quickly; cap reddish-brown to pinkish-brown, often faintly zoned', go:'r:xanthogalactus'},
       {t:'Latex stays white', go:8}]},
     8:{leads:[
       {t:'Cap slimy, dark grayish brown, often under thick slime when wet; with conifers in northern coastal forests', go:'r:pseudomucidus'},
@@ -400,9 +400,9 @@ const KEYS = [
     rubrilacteus:{name:'Bleeding milk cap',sci:'Lactarius rubrilacteus',v:'edible',t:'Orange, zoned and greening with age, with sparse dark red latex. With Douglas-fir from late fall into winter. Edible.'},
     deliciosus:{name:'Orange-latex milk caps',sci:'Lactarius deliciosus group',v:'edible',t:'The true European L. deliciosus isn\'t known from North America; several unnamed or misnamed relatives grow here, sorted mainly by host tree (L. aestivus with grand fir, for one). Edible, but needs long, slow cooking to lose its grainy texture and bitterness.'},
     alnicola:{name:'Golden milk cap',sci:'Lactarius alnicola',v:'avoid',t:'Inedible: intensely peppery. With oaks and conifers from early fall to midwinter.'},
-    xanthogalactus:{name:'Yellow-staining milk cap',sci:'Lactarius xanthogalactus',v:'avoid',t:'Often mistaken for a candy cap, but its cap is zoned and its white latex turns yellow almost at once. Peppery; not eaten.'},
+    xanthogalactus:{name:'Yellow-staining milk cap',sci:'Lactarius xanthogalactus',v:'avoid',t:'Often mistaken for a candy cap, but its cap is faintly zoned and its white latex soon turns yellow. Not a recommended edible.'},
     pseudomucidus:{name:'Slimy milk cap',sci:'Lactarius pseudomucidus',v:'avoid',t:'Dark and slimy, with white latex that stains the gills brown. Acrid; edibility unknown.'},
-    fallax:{name:'Velvet milk cap',sci:'Lactarius fallax',v:'avoid',t:'A dark, velvety milk cap of conifer forests. Edibility not established.'},
+    fallax:{name:'Velvet milk cap',sci:'Lactarius fallax',v:'avoid',t:'A dark, velvety milk cap with cream gills, sometimes edged brown. Edibility not established.'},
     rufus:{name:'Red hot milk cap',sci:'Lactarius rufus',v:'avoid',t:'Brick red with unchanging white latex and a fiercely peppery taste. Under pines. Not eaten.'}
   },
   note:'Milk caps are a big, poorly sorted group in California, and many need a microscope or DNA to name for sure. Cook any edible milk cap long and well.'
@@ -435,7 +435,7 @@ const KEYS = [
       {t:'Smells of shrimp or crab, especially in age; robust; cap dark reddish purple to brownish purple; stem flushed pink or purple', go:'r:xerampelina'},
       {t:'No shellfish smell', go:8}]},
     8:{hint:'Touch a crumb of the cap to the tip of your tongue, wait half a minute, then spit it out. Only do this once Amanita is ruled out.',leads:[
-      {t:'Cap bright scarlet to cherry red (or sometimes cream-yellow); gills and stem white; very fragile; burning hot taste', go:'r:cremoricolor'},
+      {t:'Cap bright red, pink, or creamy yellow to whitish; gills and stem white; burning hot taste', go:'r:cremoricolor'},
       {t:'Cap wine-red to purple; stem often blushed pink, red or purple; mild to moderately peppery', go:9}]},
     9:{leads:[
       {t:'Cap reddish wine to reddish brown with blotchy pinkish-white patches; flesh graying', go:'r:californiensis'},
@@ -449,10 +449,10 @@ const KEYS = [
     tolactarius:{name:'Try the milk cap key',sci:'',v:'other',t:'Latex means Lactarius, the milk caps.',next:'lactarius'},
     notrussula:{name:'Not a russula',sci:'',v:'other',t:'A fibrous stem rules out Russula and Lactarius. Start over with a key for the right group.'},
     brevipes:{name:'Short-stemmed russula',sci:'Russula brevipes',v:'avoid',t:'One of the most common russulas on the West Coast, and really a complex of several species. Some forms taste fine, others awful. Bright orange-red and with gills melted into blunt ridges means a lobster mushroom (Hypomyces lactifluorum) has taken it over.'},
-    nigricans:{name:'Blackening russulas',sci:'Russula dissimulans, R. densifolia, R. nigricans',v:'avoid',t:'Drab, dirt-covered and blackening. The species need a microscope to separate. Not worth eating, and a blackening Asian relative is deadly.'},
+    nigricans:{name:'Blackening russulas',sci:'Russula dissimulans, R. densifolia, R. nigricans',v:'avoid',t:'Drab, dirt-covered and blackening. The species need a microscope to separate. Not worth eating. A close Asian relative, Russula subnigricans, has caused fatal poisonings.'},
     cerolens:{name:'Burnt-smelling russula',sci:'Russula cerolens',v:'avoid',t:'Previously called R. amoenolens here. Inedible: smells like burnt rubber and tastes peppery. Abundant in early fall under Monterey pine.'},
     xerampelina:{name:'Shrimp russula',sci:'Russula xerampelina group',v:'edible',t:'Robust, purple-capped and smelling of seafood. Several species hide under this name. Edible and good.'},
-    cremoricolor:{name:'Red hot russulas',sci:'Russula cremoricolor, R. silvicola and relatives',v:'toxic',t:'Long called R. emetica in California. Extremely common in coastal forests. The burning taste is the warning: they cause vomiting and diarrhea.'},
+    cremoricolor:{name:'Winter russula',sci:'Russula cremoricolor',v:'toxic',t:'The red form was long called R. emetica and later R. silvicola in California; DNA showed the red and cream forms are one species. A winter regular in coastal forests. The burning taste is the warning: it causes vomiting and diarrhea.'},
     californiensis:{name:'California russula',sci:'Russula californiensis',v:'avoid',t:'Blotchy reddish cap that grays. Common under pines around the Bay Area. Peppery; edibility unknown.'},
     queletii:{name:'Quélet\'s russula',sci:'Russula queletii',v:'avoid',t:'Dark wine-purple cap with a purple-flushed stem. Peppery. The California population may prove to be a different species from the European one.'},
     sanguinea:{name:'Bloody russula',sci:'Russula sanguinea',v:'avoid',t:'Brighter, evenly red cap with a red-blushed stem, often growing with California russula under pines. Peppery; not eaten.'}
@@ -498,7 +498,7 @@ const KEYS = [
       {t:'Large and white all over, coated in cottony or powdery veil; base swollen and rooting; with conifers', go:'r:white'}]}
   },
   results:{
-    phalloides:{name:'Death cap',sci:'Amanita phalloides',v:'deadly',t:'Together with the destroying angel, the cause of all recorded mushroom deaths in California. Contains amatoxins: vomiting and diarrhea start roughly 6 to 24 hours after eating, then come a false recovery and liver failure. One cap can kill. Introduced from Europe and now common under coast live oak.'},
+    phalloides:{name:'Death cap',sci:'Amanita phalloides',v:'deadly',t:'Together with the destroying angel, the cause of all recorded mushroom deaths in California. Contains amatoxins: vomiting and diarrhea start roughly 6 to 24 hours after eating, then come a false recovery and liver failure. Introduced from Europe and now common under coast live oak.'},
     ocreata:{name:'Western destroying angel',sci:'Amanita ocreata',v:'deadly',t:'Same amatoxins as the death cap. Fruits under the same oaks but in late winter and spring, when the death cap is mostly done. The ring falls off easily, so don\'t rely on it. Buttons can pass for puffballs or Agaricus.'},
     coccora:{name:'Coccora',sci:'Amanita calyptroderma and the spring coccora',v:'noeat',t:'An orange-brown amanita (sometimes white) with a thick felty cap patch, a hollow stem and a tall upright cup. It can be mistaken for the death cap, and its white forms look like the destroying angel.'},
     velosa:{name:'Springtime amanita',sci:'Amanita velosa',v:'noeat',t:'Pinkish-apricot, ringless and cupped. Fruits under the same oaks at the same time as the destroying angel, and faded caps can look alike.'},
