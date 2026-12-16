@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forager's key</title>
+<title>Forager&#39;s key</title>
 <meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -52,7 +52,8 @@ header p{margin:0;opacity:.85;flex-basis:100%}
 .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
 .top h2{font-size:clamp(24px,4vw,34px)}
 .intro{color:var(--mute);margin:8px 0 18px}
-.alert{background:var(--bad);color:var(--card);border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 6px}
+.intro strong{text-decoration:underline;text-underline-offset:3px}
+.alert{background:var(--bad);color:var(--card);border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 16px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .tb{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .tb:disabled{opacity:.4;cursor:default}
@@ -460,7 +461,7 @@ const KEYS = [
 {
   id:'amanitas', title:'Amanitas', latin:'Amanita',
   sub:'Know them to avoid them: death cap, destroying angel and 10 more',
-  intro:'For white-gilled mushrooms whose stem base sits in a cup or bulb, often with a ring and with patches or warts on the cap. None of them are to be eaten: this key is for recognizing them. Young "eggs" look like puffballs: always slice those top to bottom.',
+  intro:'White-gilled mushrooms (the gills are sometimes cream or pale yellowish) with a white spore print, whose stem base sits in a cup or bulb, often with a ring and with patches or warts on the cap. **None of them are to be eaten: this key is for recognizing them.** Young amanitas start out as egg-like buttons that look like puffballs, so slice anything puffball-like from top to bottom. An amanita egg shows the outline of a cap and gills inside, and a true puffball is solid and uniform all the way through.',
   alert:'Ate a mushroom you\'re not sure of? Call Poison Control at 1-800-222-1222 (US) right away, even if you feel fine. Death cap symptoms are delayed by many hours. Keep any leftovers and scraps for identification.',
   icon:'<svg viewBox="0 0 64 64"><path d="M6 28C6 10 58 10 58 28c-4 3-48 3-52 0z" fill="#a8b37a"/><path d="M10 29q22 4 44 0" stroke="#dfe3c4" stroke-width="2" fill="none"/><path d="M28 30h8l1 20h-10z" fill="#f4f1e6"/><path d="M24 36c5 4 11 4 16 0l-2 4c-4 2-8 2-12 0z" fill="#e9e5d4"/><path d="M22 52c0-6 20-6 20 0 0 5-4 7-10 7s-10-2-10-7z" fill="#f4f1e6" stroke="#c9c2ad" stroke-width="1.5"/></svg>',
   couplets:{
@@ -577,9 +578,9 @@ function drawRun(){
       ${nk?`<button class="tb${r.v==='go'?' go':''}" data-go="${nk.id}">Open the ${esc(nk.title.toLowerCase())} key</button>`:''}</div></div>`;
   }
   const trail = state.path.length ? `<div class="path"><h4>Your choices (tap one to go back to it)</h4><ol>${state.path.map(([c,i],n)=>`<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(k.couplets[c].leads[i].t)}</button></li>`).join('')}</ol></div>` : '';
-  $('run').innerHTML = `<div class="top"><h2>${esc(k.title)} <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small></h2>
+  $('run').innerHTML = `${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}<div class="top"><h2>${esc(k.title)} <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small></h2>
     <div class="tools"><button class="tb" id="back" ${state.path.length?'':'disabled'}>Back</button><button class="tb" id="restart" ${state.path.length?'':'disabled'}>Start over</button></div></div>
-    <p class="intro">${esc(k.intro)}</p>${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}${body}${trail}`;
+    <p class="intro">${esc(k.intro).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p>${body}${trail}`;
 }
 
 function drawFull(){
