@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forager&#39;s key</title>
-<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
+<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills, matsutake and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -129,8 +129,8 @@ const KEYS = [
       {t:'Blunt, shallow, forked ridges (false gills) running down the stem; vase-shaped', go:'r:chanterelles'},
       {t:'Thin, sharp-edged true gills', go:4}]},
     4:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
-      {t:'Ring on the stem, or base sitting in a cup, sac or warty bulb', go:'r:amanitas'},
-      {t:'No ring and nothing special at the base', go:5}]},
+      {t:'Base sitting in a cup or sac, or swollen into a bulb (warty, rimmed or torpedo-shaped)', go:'r:amanitas'},
+      {t:'Stem base plain or tapering', go:9}]},
     5:{hint:'Cut across the gills of a fresh specimen.',leads:[
       {t:'Gills bleed latex', go:6},
       {t:'No latex', go:7}]},
@@ -142,7 +142,13 @@ const KEYS = [
       {t:'Stem fibrous, bending or tearing into strings', go:8}]},
     8:{leads:[
       {t:'Fleshy, violet to lilac (or faded tan) mushroom in leaf litter, compost or mulch', go:'r:blewits'},
-      {t:'None of the above', go:'r:none'}]}
+      {t:'None of the above', go:'r:none'}]},
+    9:{leads:[
+      {t:'Ring or thick sheath on the stem', go:10},
+      {t:'No ring', go:5}]},
+    10:{hint:'Sniff the gills or a freshly cut cap.',leads:[
+      {t:'Large and very firm; strong spicy, cinnamon-like smell; stem tapering to a narrow base', go:'r:matsutake'},
+      {t:'No spicy smell', go:'r:ringed'}]}
   },
   results:{
     morels:{name:'Use the morels key',sci:'',v:'go',t:'Pitted caps point to morels, and wrinkled or brain-like ones to false morels. The morels key starts with the slice test that tells them apart.',next:'morels'},
@@ -153,6 +159,8 @@ const KEYS = [
     lactarius:{name:'Use the milk cap key',sci:'',v:'go',t:'Latex means a milk cap. The key sorts them by latex color and how it changes.',next:'lactarius'},
     russula:{name:'Use the brittlegill key',sci:'',v:'go',t:'A chalky, snapping stem and no latex mean a russula.',next:'russula'},
     blewits:{name:'Use the blewit key',sci:'',v:'go',t:'Purple tones in litter or compost point to blewits. The key starts with the spore print that rules out poisonous purple look-alikes.',next:'blewits'},
+    matsutake:{name:'Use the matsutake key',sci:'',v:'go',t:'A firm, ringed mushroom with a spicy smell points to matsutake. The key starts by ruling out deadly Smith\'s amanita.',next:'matsutake'},
+    ringed:{name:'Check the Amanita key',sci:'',v:'go',t:'Ringed mushrooms without a spicy smell aren\'t covered by their own key yet. Amanitas often have a ring, and their cup can break off or stay buried, so rule them out first.',next:'amanitas'},
     none:{name:'None of these keys fits yet',sci:'',v:'other',t:'Your mushroom belongs to a group the app doesn\'t cover yet. Compare photos on iNaturalist or bring it to a local mycological society identification table.'}
   },
   note:''
@@ -458,6 +466,34 @@ const KEYS = [
     sanguinea:{name:'Bloody russula',sci:'Russula sanguinea',v:'avoid',t:'Brighter, evenly red cap with a red-blushed stem, often growing with California russula under pines. Peppery; not eaten.'}
   },
   note:'Russula identification is notoriously hard. Treat anything short of a clear shrimp russula as unidentified.'
+},
+{
+  id:'matsutake', title:'Matsutake', latin:'Tricholoma murrillianum',
+  sub:'Western matsutake, plus deadly Smith\'s amanita and 3 other look-alikes',
+  intro:'For large, firm, white-to-brownish mushrooms with a ring, often pushing up through sandy soil or duff in fall and winter. Dig up the whole mushroom: the feature that separates matsutake from its deadly look-alike is underground.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M8 26C8 12 56 12 56 26c-4 3-44 3-48 0z" fill="#efe6d2"/><path d="M18 16l4 6M30 12l1 7M42 15l-3 6M24 22l3 3M37 21l-2 4" stroke="#9a6b3f" stroke-width="2.5" stroke-linecap="round"/><path d="M24 28h16l-2 26c0 3-3 5-6 5s-6-2-6-5z" fill="#f6f1e4"/><path d="M22 33c6 4 14 4 20 0l-1 5c-6 3-12 3-18 0z" fill="#e3d6bb"/><path d="M27 43l2 1M34 46l2-1M28 50l2 1M33 53l2-1" stroke="#b07a45" stroke-width="2" stroke-linecap="round"/><path d="M4 50q28-8 56 0" stroke="#c9b48a" stroke-width="2" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Dig the whole mushroom out, deep enough to see the very bottom of the stem.',leads:[
+      {t:'Base sits in a cup or sac, or swells into a torpedo-shaped bulb at or below ground level; veil in crumbly, cottony patches rather than a complete ring; stem often wiggles off the cap, leaving a socket', go:'r:smithiana'},
+      {t:'Stem widest near the ring or cap, tapering to a narrow, rounded tip below ground', go:2}]},
+    2:{hint:'Bend the stem until it breaks.',leads:[
+      {t:'Stem snaps cleanly like chalk; no ring; all white', go:'r:brevipes'},
+      {t:'Stem dense, tough and fibrous, with a ring or sheath', go:3}]},
+    3:{leads:[
+      {t:'Two rings, one above the other; gills running down the stem; stem long and rooting', go:'r:catathelasma'},
+      {t:'One ring that flares, then sags like a ragged skirt; gills attached or notched, not running down the stem', go:4}]},
+    4:{hint:'Sniff the gills or a freshly cut cap.',leads:[
+      {t:'Strong spicy, cinnamon-like smell (some add a sweaty-sock note); cap white at first, soon streaked and scaled with brown; stem white above the ring, speckled cinnamon-brown below; bruises orange-brown; flesh very firm', go:'r:matsutake'},
+      {t:'Milder smell; cap brown with brown scales from the start', go:'r:caligatum'}]}
+  },
+  results:{
+    smithiana:{name:'Smith\'s amanita, or another Amanita',sci:'Amanita smithiana and relatives',v:'deadly',t:'Smith\'s amanita has caused kidney failure in people who thought they were eating matsutake, and the two can grow side by side. Its smell starts mild and turns unpleasant (bleach or decaying protein), never spicy. Any cup or bulb at the base means Amanita.',next:'amanitas'},
+    brevipes:{name:'Short-stemmed russula',sci:'Russula brevipes',v:'other',t:'A common white "mushrump" that heaves up duff like matsutake does, but its chalky, snapping stem and lack of a ring give it away.',next:'russula'},
+    catathelasma:{name:'Cat mushrooms',sci:'Catathelasma species',v:'other',t:'Big, tough, matsutake-like mushrooms with a double ring and a long rooting stem. They lack matsutake\'s spicy-sweet smell, and their odor is mild to mealy. Not a matsutake.'},
+    matsutake:{name:'Western matsutake',sci:'Tricholoma murrillianum',v:'edible',t:'Called Tricholoma magnivelare or Armillaria ponderosa in older field guides. Fall into winter, often in sandy soil, with pines, Douglas-fir, tanoak, madrone and manzanita; often buried nearly to the top in duff. Spore print white. Choice edible.'},
+    caligatum:{name:'Brown matsutake',sci:'Tricholoma caligatum group',v:'avoid',t:'Browner cap and milder smell than the true matsutake. Edible but sometimes bitter, and the North American species will probably get a new name.'}
+  },
+  note:'Smith\'s amanita gives itself away underground, so always dig up the whole stem. Confirm the spicy smell and the tapering stem on every single mushroom.'
 },
 {
   id:'amanitas', title:'Amanitas', latin:'Amanita', danger:true,
