@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forager's key</title>
+<meta name="claude:search" content="An interactive dichotomous key app for identifying wild mushrooms step by step. You pick between two descriptions at each couplet until you reach a result, with look-alikes ruled out first. Covers West Coast chanterelles, king boletes (porcini), morels, candy caps, blewits, milk caps, brittlegills and amanitas, with a glossary and a full printed-key view. Like a field guide's identification key, made clickable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f2e9,#141d16);--card:light-dark(#fffdf7,#1d2a20);--ink:light-dark(#1b261d,#ece7d8);--mute:light-dark(#5b6659,#a9b2a3);--line:light-dark(#ddd6c4,#33432f);--moss:light-dark(#2f4a32,#2a3f2c);--acc:#e8902a;--bad:light-dark(#b3261e,#ff8a80);--ok:light-dark(#2e6b34,#8fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--moss);color:#f3efe2}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:18px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,40px)}
+header p{margin:0;opacity:.85;flex-basis:100%}
+.warn{background:#3a2a12;color:#ffe3b8;font-size:14px}
+.warn .wrap{padding-block:10px}
+</style>
+<header><div class="wrap">
+  <h1>Forager's key</h1>
+  <p>Step-by-step dichotomous keys: pick the description that fits, two choices at a time.</p>
+</div></header>
+<div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Where do I start?” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
+
+<style>
+#lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-block:22px}
+.kc{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:44px}
+.kc[data-k=start]{grid-column:1/-1;background:light-dark(#fbf0dc,#2c2616)}
+.kc[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.kc svg{flex:none;width:64px;height:64px}
+.kc h3{font-size:20px}
+.kc span{color:var(--mute);font-size:14px;display:block;margin-top:4px}
+</style>
+<main class="wrap">
+<nav id="lib" aria-label="Choose a key"></nav>
+
+<style>
+#run{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);margin-bottom:28px}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.top h2{font-size:clamp(24px,4vw,34px)}
+.intro{color:var(--mute);margin:8px 0 18px}
+.alert{background:var(--bad);color:var(--card);border-radius:10px;padding:10px 14px;font-weight:600;margin:0 0 6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tb{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.tb:disabled{opacity:.4;cursor:default}
+.cn{font-size:14px;color:var(--mute);margin:18px 0 8px}
+.hint{background:light-dark(#fbf0dc,#2c2616);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.leads{display:grid;gap:12px}
+.lead{display:flex;gap:14px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px;font-size:17px;transition:border-color .15s}
+.lead:hover{border-color:var(--acc)}
+.lead b{flex:none;font-family:"Familjen Grotesk";font-size:20px;color:var(--acc);width:2.2em}
+.g{all:unset;cursor:help;border-bottom:2px dotted var(--acc)}
+.g:focus-visible{outline:2px solid var(--acc)}
+#tip{position:fixed;z-index:9;max-width:300px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:10px;font-size:14px;display:none}
+.res h3{font-size:clamp(26px,4vw,36px);margin-top:6px}
+.res i.sci{display:block;color:var(--mute);margin-top:6px;font-size:18px}
+.badge{display:inline-block;font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px;margin-top:14px}
+.b-deadly,.b-toxic,.b-noeat{background:var(--bad);color:var(--card)}
+.b-avoid{background:var(--acc);color:#1b261d}
+.b-edible{background:var(--ok);color:var(--card)}
+.b-other{background:var(--line);color:var(--ink)}
+.b-go{background:var(--acc);color:#1b261d}
+.tb.go{background:var(--acc);color:#1b261d;border-color:var(--acc);font-weight:600}
+.res p{max-width:68ch}
+.res .more{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res a{color:var(--ink);font-weight:600}
+.path{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.path h4{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.path ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.path li button{all:unset;cursor:pointer;display:block;font-size:15px;padding:4px 0}
+.path li button:hover{text-decoration:underline}
+.path li b{color:var(--acc);margin-right:6px}
+</style>
+<section id="run" aria-live="polite"></section>
+
+<style>
+#full{margin-bottom:28px}
+#full summary{cursor:pointer;font-family:"Familjen Grotesk";font-size:20px;padding:10px 0;min-height:44px}
+.fk{display:grid;gap:4px;font-size:15px;margin-top:8px}
+.fk div{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.fk div b{color:var(--acc)}
+.fk div em{color:var(--mute);font-style:normal;text-align:right}
+@media(max-width:600px){.fk div{grid-template-columns:2.6em minmax(0,1fr)}.fk div em{grid-column:2;text-align:left}}
+footer{color:var(--mute);font-size:14px;padding-bottom:30px}
+</style>
+<details id="full"><summary>Show the whole key</summary><div class="fk" id="fk"></div></details>
+
+<footer>Keys written for West Coast species (California to the Pacific Northwest). Taxonomy follows Arora &amp; Simonini (2008) for California porcini, Kuo et al. (2012) for North American morels, current Cantharellus splits, Lactarius rubidus (2013) for candy caps, Matheny &amp; Swenie (2018) for lilac Inocybe, and Thiers (1997) and Methven (1997) for California Russula and Lactarius. Colors vary with age and weather, and several species can only be separated with a microscope or DNA.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+/* ============================================================
+   DATA: each key is a set of couplets plus a set of results.
+   A couplet is a list of "leads" (usually two). Each lead has
+   text (t) and where it goes (go): another couplet number, or
+   "r:" + a result id. Edit these to change or add keys.
+   ============================================================ */
+const KEYS = [
+{
+  id:'start', title:'Where do I start?', latin:'Pick the right key',
+  sub:'A few quick questions that send you to the right key',
+  intro:'Not sure which key fits your mushroom? Answer these and you\'ll be handed off to the right one. Have the whole mushroom in hand, stem base included.',
+  icon:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e8902a"/><path d="M32 14l6 18-6 18-6-18z" fill="#fffdf7"/><path d="M32 32l6 0-6 18z" fill="#1b261d" opacity=".25"/><circle cx="32" cy="32" r="3" fill="#1b261d"/></svg>',
+  couplets:{
+    1:{leads:[
+      {t:'Cap honeycombed with pits, or brain-like, wrinkled or saddle-shaped with nothing underneath', go:'r:morels'},
+      {t:'An ordinary cap with something underneath: gills, ridges or pores', go:2}]},
+    2:{hint:'Turn it over and look at the underside of the cap.',leads:[
+      {t:'A sponge-like layer of pores', go:'r:porcini'},
+      {t:'Gills or ridges', go:3}]},
+    3:{hint:'Run a fingertip across the underside.',leads:[
+      {t:'Blunt, shallow, forked ridges (false gills) running down the stem; vase-shaped', go:'r:chanterelles'},
+      {t:'Thin, sharp-edged true gills', go:4}]},
+    4:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+      {t:'Ring on the stem, or base sitting in a cup, sac or warty bulb', go:'r:amanitas'},
+      {t:'No ring and nothing special at the base', go:5}]},
+    5:{hint:'Cut across the gills of a fresh specimen.',leads:[
+      {t:'Gills bleed latex', go:6},
+      {t:'No latex', go:7}]},
+    6:{leads:[
+      {t:'Latex thin and watery, like whey; small dull orange-brown cap; maple smell when dried', go:'r:candycaps'},
+      {t:'Latex thick, milky, colored or color-changing', go:'r:lactarius'}]},
+    7:{hint:'Bend the stem until it breaks.',leads:[
+      {t:'Stem snaps cleanly like a stick of chalk; flesh crumbly', go:'r:russula'},
+      {t:'Stem fibrous, bending or tearing into strings', go:8}]},
+    8:{leads:[
+      {t:'Fleshy, violet to lilac (or faded tan) mushroom in leaf litter, compost or mulch', go:'r:blewits'},
+      {t:'None of the above', go:'r:none'}]}
+  },
+  results:{
+    morels:{name:'Use the morels key',sci:'',v:'go',t:'Pitted caps point to morels, and wrinkled or brain-like ones to false morels. The morels key starts with the slice test that tells them apart.',next:'morels'},
+    porcini:{name:'Use the king bolete key',sci:'',v:'go',t:'Pores mean a bolete. The key rules out the red-pored, slimy and scaber-stalked groups before naming porcini.',next:'porcini'},
+    chanterelles:{name:'Use the chanterelle key',sci:'',v:'go',t:'False gills point to chanterelles. The key double-checks for true-gilled look-alikes such as the jack-o\'-lantern first.',next:'chanterelles'},
+    amanitas:{name:'Use the Amanita key',sci:'',v:'go',t:'A ring or a cup at the base is the Amanita warning sign. Don\'t eat anything from this group; the key helps you recognize which one it is.',next:'amanitas'},
+    candycaps:{name:'Use the candy cap key',sci:'',v:'go',t:'Watery latex and a maple smell point to candy caps. The key also screens out deadly Galerina.',next:'candycaps'},
+    lactarius:{name:'Use the milk cap key',sci:'',v:'go',t:'Latex means a milk cap. The key sorts them by latex color and how it changes.',next:'lactarius'},
+    russula:{name:'Use the brittlegill key',sci:'',v:'go',t:'A chalky, snapping stem and no latex mean a russula.',next:'russula'},
+    blewits:{name:'Use the blewit key',sci:'',v:'go',t:'Purple tones in litter or compost point to blewits. The key starts with the spore print that rules out poisonous purple look-alikes.',next:'blewits'},
+    none:{name:'None of these keys fits yet',sci:'',v:'other',t:'Your mushroom belongs to a group the app doesn\'t cover yet. Compare photos on iNaturalist or bring it to a local mycological society identification table.'}
+  },
+  note:''
+},
+{
+  id:'chanterelles', title:'Chanterelles', latin:'Cantharellus',
+  sub:'5 West Coast species, plus 4 look-alikes to rule out first',
+  intro:'For orange, yellow or white vase-shaped mushrooms on the ground. Turn one over and look closely at the underside before you start.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 18c8 6 44 6 52 0-2 10-14 14-20 16l-3 24h-6l-3-24C20 32 8 28 6 18z" fill="#e8902a"/><path d="M14 26q18 8 36 0M20 30q12 5 24 0" stroke="#b5651a" stroke-width="2" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Run a fingertip across the underside of the cap.',leads:[
+      {t:'Underside has true gills: thin, sharp-edged, blade-like plates that can be peeled away from the cap flesh', go:2},
+      {t:'Underside smooth, wrinkled, or with blunt, shallow, forked ridges (false gills) that run down the stem and can\'t be peeled away cleanly', go:3}]},
+    2:{leads:[
+      {t:'In tight clusters from wood, stumps or buried roots, often at the base of oaks; bright orange to olive-orange throughout', go:'r:omphalotus'},
+      {t:'Single or scattered on woody debris or conifer litter; cap soft and felty; gills crowded and forked again and again; stem thin', go:'r:hygrophoropsis'}]},
+    3:{leads:[
+      {t:'Shaped like a deep hollow vase or trumpet with coarse orange-red scales on top; underside wrinkled and pale', go:'r:turbinellus'},
+      {t:'Cap without coarse scales; not a deep hollow trumpet', go:4}]},
+    4:{leads:[
+      {t:'Gray, brown or black and thin-fleshed; or a slender hollow yellow-orange stem under a small brownish cap', go:'r:craterellus'},
+      {t:'White, cream, yellow or orange; flesh firm and solid, tearing lengthwise into strips like string cheese', go:5}]},
+    5:{leads:[
+      {t:'Cap, ridges and stem all white to cream, bruising yellow-orange to rusty', go:'r:subalbidus'},
+      {t:'Cap yellow to orange', go:6}]},
+    6:{hint:'Look up. Which trees are within a few yards?',leads:[
+      {t:'Growing with oaks (usually coast live oak); often large and chunky; cap, ridges and stem fairly evenly egg-yolk to orange-yellow', go:'r:californicus'},
+      {t:'Growing with conifers: Douglas-fir, hemlock, spruce or pine', go:7}]},
+    7:{leads:[
+      {t:'Ridges brighter orange or peachier than the cap; young caps may blush pinkish near the edge; stocky, often with Sitka spruce, Bishop pine or shore pine', go:'r:roseocanus'},
+      {t:'Ridges not brighter than the cap', go:8}]},
+    8:{leads:[
+      {t:'Cap bright yellow with a wavy margin; ridges and stem clearly paler, almost whitish; stem base sometimes bulbous', go:'r:cascadensis'},
+      {t:'Cap yellow-orange to dull orange, often with fine ochre-brown scales; cap, ridges and stem much the same color', go:'r:formosus'}]}
+  },
+  results:{
+    omphalotus:{name:'Western jack-o\'-lantern',sci:'Omphalotus olivascens',v:'toxic',t:'The most important chanterelle look-alike in California. Causes severe vomiting and diarrhea. The giveaways are true gills and clustered growth from wood, even when the wood is buried.'},
+    hygrophoropsis:{name:'False chanterelle',sci:'Hygrophoropsis aurantiaca',v:'avoid',t:'Not deadly, but it upsets some people\'s stomachs. Separate it by its true, crowded, repeatedly forked gills and soft flesh.'},
+    turbinellus:{name:'Scaly vase chanterelle',sci:'Turbinellus floccosus',v:'toxic',t:'Formerly Gomphus floccosus. Causes digestive upset in many people.'},
+    craterellus:{name:'Trumpets and yellowfoot',sci:'Craterellus species',v:'other',t:'Not a Cantharellus. Black trumpets and yellowfoot (winter chanterelle) are close relatives with thin flesh and hollow stems. They need a key of their own.'},
+    subalbidus:{name:'White chanterelle',sci:'Cantharellus subalbidus',v:'edible',t:'Firm and heavy, in conifer and mixed forests from California north. Choice edible.'},
+    californicus:{name:'Oak chanterelle',sci:'Cantharellus californicus',v:'edible',t:'Partners with oaks in California. Can grow very large and keeps enlarging for weeks. Choice edible.'},
+    roseocanus:{name:'Rainbow chanterelle',sci:'Cantharellus roseocanus',v:'edible',t:'Coastal with Sitka spruce, Bishop pine and shore pine, also inland conifers. Choice edible.'},
+    cascadensis:{name:'Cascade chanterelle',sci:'Cantharellus cascadensis',v:'edible',t:'With Douglas-fir and western hemlock. In California mainly Mendocino County north and in the Sierra Nevada. Choice edible.'},
+    formosus:{name:'Pacific golden chanterelle',sci:'Cantharellus formosus',v:'edible',t:'The common commercial chanterelle of the Northwest; in California mostly on the North Coast under Douglas-fir, hemlock and spruce. Choice edible.'}
+  },
+  note:'The three conifer species overlap a lot and change color with age and rain; some collections can only be named with DNA.'
+},
+{
+  id:'porcini', title:'King boletes', latin:'Boletus edulis group',
+  sub:'6 West Coast porcini, plus the bolete groups that aren\'t',
+  intro:'For thick, fleshy mushrooms with a sponge of pores under the cap instead of gills. Cut one in half lengthwise before you start.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 30C6 12 58 12 58 30z" fill="#8a4b2a"/><path d="M8 30h48c-2 4-46 4-48 0z" fill="#e9dfb8"/><path d="M24 33h16l3 24H21z" fill="#efe6c8"/><path d="M26 38h12M25 43h14M24 48h16" stroke="#c9bb8e" stroke-width="1.5"/></svg>',
+  couplets:{
+    1:{leads:[
+      {t:'Underside a sponge-like layer of pores (tiny tube openings), not gills; fleshy cap on a central stem', go:2},
+      {t:'Underside has gills, ridges or teeth', go:'r:notbolete'}]},
+    2:{hint:'Press the pores with a thumb and cut the cap. Watch for 30 seconds.',leads:[
+      {t:'Pores red, orange or brick, or pores or flesh turn blue within seconds when pressed or cut', go:'r:redblue'},
+      {t:'Pores white, cream, yellow or olive; little or no bluing', go:3}]},
+    3:{leads:[
+      {t:'Cap slimy or sticky when wet; stem with tiny dark glandular dots or a ring', go:'r:suillus'},
+      {t:'Cap dry to barely tacky; no glandular dots and no ring', go:4}]},
+    4:{leads:[
+      {t:'Stem covered in small rough scabers that darken to brown or black', go:'r:leccinum'},
+      {t:'Stem smooth or with a raised net pattern (reticulation)', go:5}]},
+    5:{leads:[
+      {t:'Pores bright yellow even in young buttons', go:'r:butter'},
+      {t:'Pores white and stuffed-looking when young, aging yellow to olive-brown; flesh white and unchanging when cut; top of stem with a fine whitish net', go:6}]},
+    6:{hint:'Touch a crumb of cap flesh to your tongue, then spit it out.',leads:[
+      {t:'Pores aging pinkish; taste strongly bitter', go:'r:tylopilus'},
+      {t:'Pores aging yellowish to olive; taste mild', go:7}]},
+    7:{leads:[
+      {t:'Cap white, pale gray or pale buff', go:'r:barrowsii'},
+      {t:'Cap brown, reddish-brown or darker', go:8}]},
+    8:{leads:[
+      {t:'Spring to early summer, often right after morel season, in mountain pine and fir forests; cap reddish to orange-brown, often half-buried in duff', go:'r:rexveris'},
+      {t:'Fall and winter after the rains, in coastal or lowland forests', go:9}]},
+    9:{leads:[
+      {t:'Cap very dark brown to nearly black, dusted with a whitish bloom when young; stem fairly even; with tanoak, madrone and other mixed hardwoods', go:'r:regineus'},
+      {t:'Cap without a whitish bloom', go:10}]},
+    10:{leads:[
+      {t:'Cap dark brown and streaked with fine radial fibers (fibrillose); stem brownish with a coarse net; with conifers in northern California and the Northwest', go:'r:fibrillosus'},
+      {t:'Cap smooth to wrinkled, tan to reddish-brown, its edge slightly overhanging the pores; stem often massive and club-shaped; mostly under Bishop and Monterey pine near the coast', go:'r:grandedulis'}]}
+  },
+  results:{
+    notbolete:{name:'Not a bolete',sci:'',v:'other',t:'Gills, ridges or teeth mean you need a different key. Orange and yellow ridges: try the chanterelle key.',next:'chanterelles'},
+    redblue:{name:'Red-pored or blue-staining bolete',sci:'Rubroboletus, Suillellus and relatives',v:'toxic',t:'Not porcini. Several West Coast red-pored, blue-staining boletes cause serious digestive poisoning. Leave them out of the basket.'},
+    suillus:{name:'Slippery jacks',sci:'Suillus species',v:'other',t:'Not porcini. Common under pines; edibility varies by species, and some upset stomachs.'},
+    leccinum:{name:'Scaber stalks',sci:'Leccinum species',v:'avoid',t:'Not porcini. Some, especially orange-capped ones, have made people sick.'},
+    butter:{name:'Butter boletes',sci:'Butyriboletus and relatives',v:'other',t:'Not porcini. Several California species, some bruising blue. They need a key of their own.'},
+    tylopilus:{name:'Bitter bolete',sci:'Tylopilus species',v:'avoid',t:'Not dangerous, but one in the pan makes the whole dish inedibly bitter.'},
+    barrowsii:{name:'White king bolete',sci:'Boletus barrowsii',v:'edible',t:'Pale-capped porcini under ponderosa pine and live oak, more common in central and southern California and the Southwest. Choice edible.'},
+    rexveris:{name:'Spring king',sci:'Boletus rex-veris',v:'edible',t:'Under pines and firs in the mountains, roughly 3,000 to 7,000 ft, as the morels finish. Choice edible.'},
+    regineus:{name:'Queen bolete',sci:'Boletus regineus',v:'edible',t:'The dark, frosted porcini of mixed hardwood forests, fruiting soon after the first fall rains. Choice edible.'},
+    fibrillosus:{name:'Fib king',sci:'Boletus fibrillosus',v:'edible',t:'Northern California and the Northwest under conifers. Edible and good.'},
+    grandedulis:{name:'California king bolete',sci:'Boletus edulis var. grandedulis',v:'edible',t:'The classic coastal porcini. Can grow enormous; pores turn brown to cinnamon in age. Often full of fly larvae. Choice edible.'}
+  },
+  note:'Porcini are among the safer edibles once the red-pored and blue-staining boletes are ruled out, but always check for larvae and cook well.'
+},
+{
+  id:'morels', title:'Morels', latin:'Morchella',
+  sub:'Yellow, black, burn and landscape morels, plus false morels',
+  intro:'For spring mushrooms with a pitted, honeycomb-like cap. The single most important step is slicing one in half from top to bottom.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M32 4c12 6 16 20 14 34H18C16 24 20 10 32 4z" fill="#6b5232"/><path d="M24 14h16M21 22h22M19 30h26M27 8l-3 30M37 8l3 30M32 5v33" stroke="#d7c49a" stroke-width="2"/><path d="M22 38h20l-2 20H24z" fill="#efe6c8"/></svg>',
+  couplets:{
+    1:{leads:[
+      {t:'Cap covered in pits and ridges like a honeycomb', go:2},
+      {t:'Cap wrinkled, brain-like, lobed or saddle-shaped, without true pits', go:'r:falsemorel'}]},
+    2:{hint:'Slice it lengthwise, from the cap tip to the stem base.',leads:[
+      {t:'Inside is one continuous hollow chamber from cap tip through the stem; cap fused to the stem at its base (or halfway down)', go:3},
+      {t:'Cap attached only at the very top, hanging free like a thimble; or the stem is stuffed with cottony fibers; or there are several chambers', go:'r:falsemorel'}]},
+    3:{leads:[
+      {t:'Cap attached about halfway up, its lower half hanging free like a skirt; cap small for its long stem', go:'r:populiphila'},
+      {t:'Cap attached at its bottom edge', go:4}]},
+    4:{leads:[
+      {t:'Ridges stay pale, no darker than the pits; mature cap yellow, tan or grayish; pits irregular', go:5},
+      {t:'Ridges darken to brown or black, ending up darker than the pits; pits often in vertical rows', go:6}]},
+    5:{leads:[
+      {t:'Surface bruises orange-pink to reddish-brown where handled; in landscaping, wood chips and gardens, mostly coastal California', go:'r:rufobrunnea'},
+      {t:'No reddish bruising; along rivers with cottonwood or ash, or under old apple trees', go:'r:americana'}]},
+    6:{leads:[
+      {t:'Young caps densely coated in fine gray to black velvety fuzz; flesh thick; stem sometimes double-walled; on a burn the spring after a fire', go:'r:tomentosa'},
+      {t:'Not velvety-fuzzy', go:7}]},
+    7:{leads:[
+      {t:'In burned forest, the first or second spring after a wildfire, often in big numbers', go:'r:burn'},
+      {t:'Not on a burn', go:8}]},
+    8:{leads:[
+      {t:'In landscaping, wood chips, gardens or disturbed ground in towns', go:'r:importuna'},
+      {t:'In natural mountain forest away from fires, in spring around snowmelt', go:'r:montane'}]}
+  },
+  results:{
+    falsemorel:{name:'False morel',sci:'Gyromitra or Verpa',v:'deadly',t:'Gyromitra contain gyromitrin, which can damage the liver and nervous system and has caused deaths. Verpa (thimble morel) poisons some people. The slice test is the surest way to tell them from true morels.'},
+    populiphila:{name:'Western half-free morel',sci:'Morchella populiphila',v:'edible',t:'With black cottonwood along western rivers. Edible when thoroughly cooked.'},
+    rufobrunnea:{name:'Blushing morel',sci:'Morchella rufobrunnea',v:'edible',t:'Young caps grayish with pale ridges, maturing yellowish and blushing where touched. A coastal California landscaping morel that can fruit outside the usual spring season. Edible when thoroughly cooked.'},
+    americana:{name:'Yellow morel',sci:'Morchella americana',v:'edible',t:'Formerly M. esculentoides. Riparian woods and orchards. Edible when thoroughly cooked.'},
+    tomentosa:{name:'Gray fuzzy-foot morel',sci:'Morchella tomentosa',v:'edible',t:'A burn morel that starts out velvety gray to black. Edible when thoroughly cooked.'},
+    burn:{name:'Burn morels',sci:'Morchella sextelata, M. septimelata, M. exuberans, M. capitata',v:'edible',t:'Several look-alike black morels that flush after fires. Telling them apart takes DNA. Edible when thoroughly cooked.'},
+    importuna:{name:'Landscape morel',sci:'Morchella importuna',v:'edible',t:'A black morel of wood chips and gardens, with neat ladder-like pits. Edible when thoroughly cooked, but avoid chips that may be treated or sprayed.'},
+    montane:{name:'Natural black morels',sci:'Morchella snyderi, M. brunnea',v:'edible',t:'The non-burn black morels of western mountain forests. The two species need a microscope or DNA to separate. Edible when thoroughly cooked.'}
+  },
+  note:'All true morels make people sick raw or undercooked. Cook them thoroughly, and try a small amount the first time.'
+},
+{
+  id:'candycaps', title:'Candy caps', latin:'Lactarius rubidus & rufulus',
+  sub:'Northern and southern candy caps, plus deadly Galerina and other milk caps',
+  intro:'For small orange-brown mushrooms on the forest floor in winter. Check every single mushroom: look-alikes, including deadly ones, often end up mixed into a basket of candy caps.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 24c0-10 52-10 52 0-6 6-46 6-52 0z" fill="#b5541f"/><circle cx="32" cy="20" r="4" fill="#8a3c14"/><path d="M10 25q22 6 44 0" stroke="#e8b48a" stroke-width="2" fill="none"/><path d="M28 28h8l2 30H26z" fill="#c9733d"/><circle cx="42" cy="30" r="2.5" fill="#f2efe6"/><circle cx="46" cy="35" r="2" fill="#f2efe6"/></svg>',
+  couplets:{
+    1:{hint:'Cut across the gills of a fresh, moist specimen and watch for a few seconds.',leads:[
+      {t:'Gills or flesh bleed a liquid (latex) when cut', go:3},
+      {t:'No liquid at all', go:2}]},
+    2:{leads:[
+      {t:'Growing on wood (logs, stumps, buried wood); small brown cap; stem fibrous, often with a ring or ring zone; spore print rusty brown', go:'r:galerina'},
+      {t:'Some other small mushroom without latex', go:'r:nolatex'}]},
+    3:{leads:[
+      {t:'Latex thick, opaque milky white, or yellow, orange or red, or changing color as it dries', go:'r:otherlactarius'},
+      {t:'Latex thin and watery, like whey or skim milk, almost clear', go:4}]},
+    4:{leads:[
+      {t:'Cap with concentric rings or zones of color, or slimy and sticky', go:'r:otherlactarius'},
+      {t:'Cap evenly colored, dry and dull, orange-brown to rusty or reddish brown; stem brittle, snapping cleanly like chalk', go:5}]},
+    5:{hint:'Sniff a piece after drying it, or briefly singe the edge with a match.',leads:[
+      {t:'Strong maple syrup or butterscotch smell, much stronger when dried; cap small, orange-brown to rusty; stem going hollow with age; with conifers or oaks', go:'r:rubidus'},
+      {t:'Weak or no maple smell; cap larger and redder, brick red to reddish brown; only under oaks, more common in central and southern California', go:'r:rufulus'}]}
+  },
+  results:{
+    galerina:{name:'Deadly galerina',sci:'Galerina marginata',v:'deadly',t:'Contains amatoxins, the same liver-destroying toxins as the death cap. A small brown mushroom on wood that turns up in candy cap baskets. No latex and a brown spore print give it away.'},
+    nolatex:{name:'Not a candy cap',sci:'',v:'other',t:'Fresh candy caps always bleed latex. If you can\'t see latex on fresh, moist specimens, don\'t count it as a candy cap. Small brown look-alikes include deadly Galerina.'},
+    otherlactarius:{name:'Other milk caps',sci:'Lactarius species',v:'avoid',t:'Not a candy cap. Many milk caps are peppery-hot or upset the stomach. Lactarius xanthogalactus, for one, has a zoned cap and latex that turns yellow.'},
+    rubidus:{name:'Candy cap',sci:'Lactarius rubidus',v:'edible',t:'The northern candy cap, formerly Lactarius fragilis var. rubidus. The prized one: dried, it smells powerfully of maple syrup, and it flavors desserts and savory dishes alike.'},
+    rufulus:{name:'Southern candy cap',sci:'Lactarius rufulus',v:'edible',t:'Also called the rufous candy cap. Bigger, redder and much less fragrant, growing only with oaks. Edible, but far less valued.'}
+  },
+  note:'The two species overlap in coastal California and can need a microscope to separate. The bigger risk is a look-alike slipping into the basket, so check each mushroom.'
+},
+{
+  id:'blewits', title:'Blewits', latin:'Clitocybe nuda',
+  sub:'The blewit and its cousin, plus purple look-alikes that are poisonous',
+  intro:'For purple to lilac mushrooms with gills, in leaf litter, compost and gardens in late fall and winter. Blewits fade to tan with age, so a spore print matters more than color.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 28C6 12 58 12 58 28c-4 3-48 3-52 0z" fill="#8b6bb0"/><path d="M10 29q22 5 44 0" stroke="#c9b3e0" stroke-width="2" fill="none"/><path d="M27 31h10l3 22c-4 3-12 3-16 0z" fill="#a48bc4"/><path d="M24 53c4 4 12 4 16 0" stroke="#c9b3e0" stroke-width="3" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Take a spore print: set a cap gills-down on white paper for a few hours. Pinkish tints are easy to miss, so compare against plain white.',leads:[
+      {t:'Spore print rusty brown to brown', go:2},
+      {t:'Spore print white, pale pinkish or pinkish-buff', go:3}]},
+    2:{leads:[
+      {t:'Young caps with a cobweb-like veil between cap edge and stem, often leaving rusty fibers on the stem; medium to large', go:'r:cortinarius'},
+      {t:'Small and slender; silky lilac cap with a pointed center; earthy or green-corn smell', go:'r:inocybe'}]},
+    3:{leads:[
+      {t:'Spore print pure white', go:4},
+      {t:'Spore print pale pinkish to pinkish-buff', go:5}]},
+    4:{leads:[
+      {t:'Small, thin and fragile; fine lines at the cap margin; radish smell', go:'r:mycenapura'},
+      {t:'Tough, fibrous stem; thick, widely spaced purple gills', go:'r:laccaria'}]},
+    5:{leads:[
+      {t:'Violet to lilac all over, fading to tan with age; cap thick, smooth and slightly waxy; no veil or ring; gills crowded; often lilac fuzz at the stem base; in leaf litter, compost, mulch or woods', go:'r:nuda'},
+      {t:'Slender and dull, tan to pinkish-buff with little or no lilac; in arcs or fairy rings in grass', go:'r:tarda'}]}
+  },
+  results:{
+    cortinarius:{name:'Webcaps',sci:'Cortinarius species',v:'deadly',t:'The classic blewit mistake. Some webcaps contain toxins that destroy the kidneys, with symptoms arriving days later. The rusty brown spore print rules them out as blewits.'},
+    inocybe:{name:'Lilac fibercap',sci:'Inocybe pallidicremea and relatives',v:'toxic',t:'Long called Inocybe lilacina. Contains muscarine, which causes sweating, drooling and worse. Small size and brown spores separate it.'},
+    mycenapura:{name:'Lilac bonnet',sci:'Mycena pura',v:'toxic',t:'Small, delicate and often purple. Contains muscarine. White spores and fine lines at the cap edge separate it.'},
+    laccaria:{name:'Western amethyst laccaria',sci:'Laccaria amethysteo-occidentalis',v:'other',t:'Not a blewit. Separated by white spores, thick widely spaced gills and a tough fibrous stem. Needs its own key before eating.'},
+    nuda:{name:'Blewit',sci:'Clitocybe nuda',v:'edible',t:'Also listed as Lepista nuda or Collybia nuda; the genus is still debated. Fragrant, often likened to frozen orange juice. Choice edible.'},
+    tarda:{name:'Slender blewit',sci:'Clitocybe tarda',v:'edible',t:'A thinner, duller relative of the blewit that rings lawns from late fall to midwinter. Edible and tasty, but not much texture.'}
+  },
+  note:'Blewits upset stomachs when raw or undercooked, so cook them well. Always confirm the pinkish spore print.'
+},
+{
+  id:'lactarius', title:'Milk caps', latin:'Lactarius',
+  sub:'8 common California milk caps, sorted by latex color and change',
+  intro:'For mushrooms with brittle flesh that bleed a liquid (latex) when the gills are cut. Use fresh, moist specimens: old or dry ones may not bleed.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 24c0-12 52-12 52 0-6 8-46 8-52 0z" fill="#d9772e"/><path d="M14 18q18-6 36 0M10 23q22-6 44 0" stroke="#f2b36e" stroke-width="2" fill="none"/><path d="M27 29h10l2 27H25z" fill="#e7a565"/><path d="M45 30c0 3 3 5 3 7a3 3 0 0 1-6 0c0-2 3-4 3-7z" fill="#a8261c"/></svg>',
+  couplets:{
+    1:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+      {t:'Stem with a ring, or base sitting in a cup-like sac or swollen bulb', go:'r:amanita'},
+      {t:'No ring and no sac at the base', go:2}]},
+    2:{hint:'Cut across the gills of a fresh specimen.',leads:[
+      {t:'Gills bleed latex', go:3},
+      {t:'No latex at all', go:'r:gorussula'}]},
+    3:{leads:[
+      {t:'Latex orange, red or wine-red; cap zoned in orange shades; green stains with age or handling', go:4},
+      {t:'Latex white, cream or watery (it may change color after a while)', go:5}]},
+    4:{leads:[
+      {t:'Latex dark wine-red; with Douglas-fir', go:'r:rubrilacteus'},
+      {t:'Latex carrot-orange, slowly staining green; with pines or true firs', go:'r:deliciosus'}]},
+    5:{leads:[
+      {t:'Latex thin and watery, like whey; small dull orange-brown cap; smells of maple syrup when dried', go:'r:tocandy'},
+      {t:'Latex opaque white', go:6}]},
+    6:{leads:[
+      {t:'Cap yellow to ochre with faint concentric bands, sticky; stem with darker sunken spots; flesh very peppery; often under oaks', go:'r:alnicola'},
+      {t:'Cap not yellow; stem not spotted', go:7}]},
+    7:{hint:'Dab some latex onto a white tissue and watch for a minute.',leads:[
+      {t:'Latex turns yellow quickly; cap orange to reddish-brown, usually zoned', go:'r:xanthogalactus'},
+      {t:'Latex stays white', go:8}]},
+    8:{leads:[
+      {t:'Cap slimy, dark grayish brown, often under thick slime when wet; with conifers in northern coastal forests', go:'r:pseudomucidus'},
+      {t:'Cap dry', go:9}]},
+    9:{leads:[
+      {t:'Cap velvety and dark brown; gills cream, sometimes edged brown; stem brown', go:'r:fallax'},
+      {t:'Cap smooth and brick-red; strongly peppery; under pine', go:'r:rufus'}]}
+  },
+  results:{
+    amanita:{name:'Possible Amanita',sci:'Amanita species',v:'deadly',t:'Stop here. A ring or a cup at the stem base points to Amanita, which includes the death cap, common under California oaks. Milk caps and brittlegills never have either.',next:'amanitas'},
+    gorussula:{name:'Try the brittlegill key',sci:'',v:'other',t:'Brittle flesh with no latex points to Russula. Old or dried-out milk caps can stop bleeding too, so check a fresher one if you can.',next:'russula'},
+    tocandy:{name:'A candy cap',sci:'Lactarius rubidus or L. rufulus',v:'other',t:'Watery latex and a maple smell put you in candy cap territory. The candy cap key separates the two species and rules out the look-alikes.',next:'candycaps'},
+    rubrilacteus:{name:'Bleeding milk cap',sci:'Lactarius rubrilacteus',v:'edible',t:'Orange, zoned and greening with age, with sparse dark red latex. With Douglas-fir from late fall into winter. Edible.'},
+    deliciosus:{name:'Orange-latex milk caps',sci:'Lactarius deliciosus group',v:'edible',t:'The true European L. deliciosus isn\'t known from North America; several unnamed or misnamed relatives grow here, sorted mainly by host tree (L. aestivus with grand fir, for one). Edible, but needs long, slow cooking to lose its grainy texture and bitterness.'},
+    alnicola:{name:'Golden milk cap',sci:'Lactarius alnicola',v:'avoid',t:'Inedible: intensely peppery. With oaks and conifers from early fall to midwinter.'},
+    xanthogalactus:{name:'Yellow-staining milk cap',sci:'Lactarius xanthogalactus',v:'avoid',t:'Often mistaken for a candy cap, but its cap is zoned and its white latex turns yellow almost at once. Peppery; not eaten.'},
+    pseudomucidus:{name:'Slimy milk cap',sci:'Lactarius pseudomucidus',v:'avoid',t:'Dark and slimy, with white latex that stains the gills brown. Acrid; edibility unknown.'},
+    fallax:{name:'Velvet milk cap',sci:'Lactarius fallax',v:'avoid',t:'A dark, velvety milk cap of conifer forests. Edibility not established.'},
+    rufus:{name:'Red hot milk cap',sci:'Lactarius rufus',v:'avoid',t:'Brick red with unchanging white latex and a fiercely peppery taste. Under pines. Not eaten.'}
+  },
+  note:'Milk caps are a big, poorly sorted group in California, and many need a microscope or DNA to name for sure. Cook any edible milk cap long and well.'
+},
+{
+  id:'russula', title:'Brittlegills', latin:'Russula',
+  sub:'10 California russulas, plus the Amanita check that comes first',
+  intro:'For mushrooms whose stem snaps cleanly like chalk and whose gills bleed nothing. California has hundreds of russulas, many unnamed, so this key covers the common, distinctive ones.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 26C6 10 58 10 58 26c-6 4-46 4-52 0z" fill="#c8323a"/><path d="M8 28h48c-4 3-44 3-48 0z" fill="#f4efe0"/><path d="M26 31h12l2 25H24z" fill="#f4efe0"/><path d="M30 40l2 4 2-3" stroke="#c9c2ad" stroke-width="1.5" fill="none"/></svg>',
+  couplets:{
+    1:{hint:'Dig up the whole stem base rather than cutting it.',leads:[
+      {t:'Stem with a ring, or base sitting in a cup-like sac or swollen bulb', go:'r:amanita'},
+      {t:'No ring and no sac at the base', go:2}]},
+    2:{hint:'Cut across the gills of a fresh specimen.',leads:[
+      {t:'Gills bleed latex', go:'r:tolactarius'},
+      {t:'No latex', go:3}]},
+    3:{hint:'Bend the stem until it breaks.',leads:[
+      {t:'Stem bends or tears into strings', go:'r:notrussula'},
+      {t:'Stem snaps cleanly like a stick of chalk; flesh crumbly', go:4}]},
+    4:{leads:[
+      {t:'Large and white all over (yellowing or browning in age); short, thick stem; often half-buried, heaving up soil and needles', go:'r:brevipes'},
+      {t:'Cap colored', go:5}]},
+    5:{leads:[
+      {t:'Flesh turns red then black when cut, or gray to black in age; old ones black and crusty', go:'r:nigricans'},
+      {t:'Not blackening', go:6}]},
+    6:{leads:[
+      {t:'Cap brown and sticky, its edge lined with bumpy ridges; burnt-rubber smell at maturity; gills and stem staining brown; under Monterey pine', go:'r:cerolens'},
+      {t:'Cap red, pink or purple', go:7}]},
+    7:{leads:[
+      {t:'Smells of shrimp or crab, especially in age; robust; cap dark reddish purple to brownish purple; stem flushed pink or purple', go:'r:xerampelina'},
+      {t:'No shellfish smell', go:8}]},
+    8:{hint:'Touch a crumb of the cap to the tip of your tongue, wait half a minute, then spit it out. Only do this once Amanita is ruled out.',leads:[
+      {t:'Cap bright scarlet to cherry red (or sometimes cream-yellow); gills and stem white; very fragile; burning hot taste', go:'r:cremoricolor'},
+      {t:'Cap wine-red to purple; stem often blushed pink, red or purple; mild to moderately peppery', go:9}]},
+    9:{leads:[
+      {t:'Cap reddish wine to reddish brown with blotchy pinkish-white patches; flesh graying', go:'r:californiensis'},
+      {t:'Cap more evenly colored; no graying', go:10}]},
+    10:{leads:[
+      {t:'Cap dark wine-purple, almost black at the center when young; stem flushed pinkish purple', go:'r:queletii'},
+      {t:'Cap brighter red; stem blushed red; under pines', go:'r:sanguinea'}]}
+  },
+  results:{
+    amanita:{name:'Possible Amanita',sci:'Amanita species',v:'deadly',t:'Stop here. A ring or a cup at the stem base points to Amanita, which includes the death cap, common under California oaks. Russulas never have either.',next:'amanitas'},
+    tolactarius:{name:'Try the milk cap key',sci:'',v:'other',t:'Latex means Lactarius, the milk caps.',next:'lactarius'},
+    notrussula:{name:'Not a russula',sci:'',v:'other',t:'A fibrous stem rules out Russula and Lactarius. Start over with a key for the right group.'},
+    brevipes:{name:'Short-stemmed russula',sci:'Russula brevipes',v:'avoid',t:'One of the most common russulas on the West Coast, and really a complex of several species. Some forms taste fine, others awful. Bright orange-red and with gills melted into blunt ridges means a lobster mushroom (Hypomyces lactifluorum) has taken it over.'},
+    nigricans:{name:'Blackening russulas',sci:'Russula dissimulans, R. densifolia, R. nigricans',v:'avoid',t:'Drab, dirt-covered and blackening. The species need a microscope to separate. Not worth eating, and a blackening Asian relative is deadly.'},
+    cerolens:{name:'Burnt-smelling russula',sci:'Russula cerolens',v:'avoid',t:'Previously called R. amoenolens here. Inedible: smells like burnt rubber and tastes peppery. Abundant in early fall under Monterey pine.'},
+    xerampelina:{name:'Shrimp russula',sci:'Russula xerampelina group',v:'edible',t:'Robust, purple-capped and smelling of seafood. Several species hide under this name. Edible and good.'},
+    cremoricolor:{name:'Red hot russulas',sci:'Russula cremoricolor, R. silvicola and relatives',v:'toxic',t:'Long called R. emetica in California. Extremely common in coastal forests. The burning taste is the warning: they cause vomiting and diarrhea.'},
+    californiensis:{name:'California russula',sci:'Russula californiensis',v:'avoid',t:'Blotchy reddish cap that grays. Common under pines around the Bay Area. Peppery; edibility unknown.'},
+    queletii:{name:'Quélet\'s russula',sci:'Russula queletii',v:'avoid',t:'Dark wine-purple cap with a purple-flushed stem. Peppery. The California population may prove to be a different species from the European one.'},
+    sanguinea:{name:'Bloody russula',sci:'Russula sanguinea',v:'avoid',t:'Brighter, evenly red cap with a red-blushed stem, often growing with California russula under pines. Peppery; not eaten.'}
+  },
+  note:'Russula identification is notoriously hard. Treat anything short of a clear shrimp russula as unidentified.'
+},
+{
+  id:'amanitas', title:'Amanitas', latin:'Amanita',
+  sub:'Know them to avoid them: death cap, destroying angel and 10 more',
+  intro:'For white-gilled mushrooms whose stem base sits in a cup or bulb, often with a ring and with patches or warts on the cap. None of them are to be eaten: this key is for recognizing them. Young "eggs" look like puffballs: always slice those top to bottom.',
+  alert:'Ate a mushroom you\'re not sure of? Call Poison Control at 1-800-222-1222 (US) right away, even if you feel fine. Death cap symptoms are delayed by many hours. Keep any leftovers and scraps for identification.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M6 28C6 10 58 10 58 28c-4 3-48 3-52 0z" fill="#a8b37a"/><path d="M10 29q22 4 44 0" stroke="#dfe3c4" stroke-width="2" fill="none"/><path d="M28 30h8l1 20h-10z" fill="#f4f1e6"/><path d="M24 36c5 4 11 4 16 0l-2 4c-4 2-8 2-12 0z" fill="#e9e5d4"/><path d="M22 52c0-6 20-6 20 0 0 5-4 7-10 7s-10-2-10-7z" fill="#f4f1e6" stroke="#c9c2ad" stroke-width="1.5"/></svg>',
+  couplets:{
+    1:{hint:'Dig up the whole stem base: the cup often hides underground and breaks off if you cut or pull.',leads:[
+      {t:'Base sits in a distinct cup or sac of tissue', go:2},
+      {t:'No sac: base is a bulb with rings of warts, a collar-like rim, or only scattered fragments', go:6}]},
+    2:{leads:[
+      {t:'Ring on the upper stem (fragile, and sometimes already gone)', go:3},
+      {t:'No ring; cap edge with fine radial lines', go:5}]},
+    3:{leads:[
+      {t:'Cap with a thick white felty patch; edge strongly lined; stem hollow; cup thick and standing upright', go:'r:coccora'},
+      {t:'Cap smooth or with a thin patch; edge smooth or faintly lined; cup thin and sac-like', go:4}]},
+    4:{leads:[
+      {t:'Cap greenish, yellow-olive or bronze (sun-bleached caps can look almost white); fall into winter, mostly under oaks', go:'r:phalloides'},
+      {t:'Cap white to cream all over; bulb above the sac; late winter and spring under coast live oak', go:'r:ocreata'}]},
+    5:{leads:[
+      {t:'Cap pinkish tan to apricot with a cottony white patch; thick cup; spring under live oak', go:'r:velosa'},
+      {t:'Cap gray to brown; slender; cup tall and thin', go:'r:grisettes'}]},
+    6:{leads:[
+      {t:'Cap red, orange or yellow-orange, dotted with white to yellowish warts; bulb ringed with rows of warts', go:'r:muscaria'},
+      {t:'Cap another color', go:7}]},
+    7:{leads:[
+      {t:'Cap brown with crisp white warts; bulb with a neat collar-like rim', go:'r:pantherina'},
+      {t:'Cap not brown with white warts', go:8}]},
+    8:{leads:[
+      {t:'Cap pale yellow to cream with white warts; small and graceful; ring fragile', go:'r:gemmata'},
+      {t:'Cap not pale yellow', go:9}]},
+    9:{leads:[
+      {t:'Warts and veil remnants on the stem base yellow; cap brown to yellow-brown', go:'r:augusta'},
+      {t:'Warts not yellow', go:10}]},
+    10:{leads:[
+      {t:'Cap pinkish tan with pinkish to beige warts; flesh and bruises slowly blushing reddish; ring present; often spring', go:'r:novinupta'},
+      {t:'Large and white all over, coated in cottony or powdery veil; base swollen and rooting; with conifers', go:'r:white'}]}
+  },
+  results:{
+    phalloides:{name:'Death cap',sci:'Amanita phalloides',v:'deadly',t:'Together with the destroying angel, the cause of all recorded mushroom deaths in California. Contains amatoxins: vomiting and diarrhea start roughly 6 to 24 hours after eating, then come a false recovery and liver failure. One cap can kill. Introduced from Europe and now common under coast live oak.'},
+    ocreata:{name:'Western destroying angel',sci:'Amanita ocreata',v:'deadly',t:'Same amatoxins as the death cap. Fruits under the same oaks but in late winter and spring, when the death cap is mostly done. The ring falls off easily, so don\'t rely on it. Buttons can pass for puffballs or Agaricus.'},
+    coccora:{name:'Coccora',sci:'Amanita calyptroderma and the spring coccora',v:'noeat',t:'An orange-brown amanita (sometimes white) with a thick felty cap patch, a hollow stem and a tall upright cup. It can be mistaken for the death cap, and its white forms look like the destroying angel.'},
+    velosa:{name:'Springtime amanita',sci:'Amanita velosa',v:'noeat',t:'Pinkish-apricot, ringless and cupped. Fruits under the same oaks at the same time as the destroying angel, and faded caps can look alike.'},
+    grisettes:{name:'Grisettes',sci:'Amanita constricta, A. pachycolea, A. vaginata group',v:'noeat',t:'Ringless gray to brown amanitas with tall, thin cups and finely lined cap edges.'},
+    muscaria:{name:'Fly agaric',sci:'Amanita muscaria',v:'toxic',t:'The storybook red-and-white mushroom, with pines and other conifers and planted trees. Its toxins (ibotenic acid and muscimol) cause vomiting, confusion and delirium. Especially dangerous for children and pets.'},
+    pantherina:{name:'Panther amanita',sci:'Amanita pantherina group',v:'toxic',t:'Brown cap with crisp white warts. Same toxins as the fly agaric, often in stronger doses. The western species are still being sorted out.'},
+    gemmata:{name:'Jonquil amanita',sci:'Amanita gemmata group',v:'toxic',t:'Pale yellow with white warts. Contains the same kinds of toxins as the fly agaric and panther.'},
+    augusta:{name:'Yellow-veiled amanita',sci:'Amanita augusta',v:'noeat',t:'Formerly called A. franchetii in California. Brown cap with yellow warts and yellow veil remnants on the stem base.'},
+    novinupta:{name:'Western blusher',sci:'Amanita novinupta',v:'noeat',t:'Pinkish cap and warts, with flesh and bruises that slowly redden. Often fruits in spring.'},
+    white:{name:'White lepidella amanitas',sci:'Amanita smithiana, A. silvicola',v:'deadly',t:'Big, chalky white amanitas of conifer forests, mostly in the Northwest. A. smithiana has caused kidney failure in people who mistook it for matsutake.'}
+  },
+  note:''
+}];
+
+/* Glossary: any of these words in a lead becomes tappable. */
+const GLOSS = {
+  'true gills':'Thin, knife-edged plates under the cap that you can peel away from the cap flesh, like pages of a book.',
+  'false gills':'Blunt, shallow, vein-like ridges that fork and run down the stem. They are part of the cap and won\'t peel away cleanly.',
+  'pores':'The openings of tiny tubes packed together under a bolete\'s cap, like a sponge.',
+  'glandular dots':'Tiny dark sticky specks on the stem, typical of Suillus.',
+  'scabers':'Small stiff tufts on the stem, like coarse stubble, that darken with age.',
+  'reticulation':'A raised net pattern on the stem surface.',
+  'bloom':'A thin powdery or frosted coating that rubs off.',
+  'fibrillose':'Covered in fine, hair-like fibers lying flat on the surface.',
+  'duff':'The layer of fallen needles and leaves on the forest floor.',
+  'bulbous':'Swollen into a rounded bulb at the base.',
+  'margin':'The outer edge of the cap.',
+  'latex':'A liquid that milk caps (Lactarius) bleed when cut. Its color and how it changes help name the species.',
+  'spore print':'The colored dust a cap drops onto paper overnight. Its color sorts gilled mushrooms into major groups.',
+  'veil':'A thin tissue that covers the gills of a young mushroom; it can leave a ring or fibers on the stem.'
+};
+
+/* ============ STATE ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state = {key:'start', path:[]};   // path = list of [couplet, leadIndex] choices
+const keyOf = () => KEYS.find(k => k.id === state.key) || KEYS[0];
+const letter = i => 'abcdefgh'[i];
+
+/* Where are we now? Follow the path from couplet 1. */
+function here(){
+  const k = keyOf(); let at = 1;
+  for (const [c,i] of state.path) at = k.couplets[c].leads[i].go;
+  return at;  // a couplet number, or "r:resultId"
+}
+
+/* Wrap glossary words in tappable buttons. */
+function gloss(text){
+  let h = esc(text);
+  for (const term of Object.keys(GLOSS)){
+    const re = new RegExp('\\b(' + term + ')\\b','i');
+    h = h.replace(re, '<button class="g" data-t="' + term + '">$1</button>');
+  }
+  return h;
+}
+
+/* ============ DRAW ============ */
+function drawLib(){
+  $('lib').innerHTML = KEYS.map(k => `<button class="kc" data-k="${k.id}" aria-current="${k.id===state.key}">${k.icon}<div><h3>${esc(k.title)}</h3><span><i>${esc(k.latin)}</i> · ${esc(k.sub)}</span></div></button>`).join('');
+}
+
+function drawRun(){
+  const k = keyOf(), at = here(), done = String(at).startsWith('r:');
+  let body = '';
+  if (!done){
+    const c = k.couplets[at];
+    body = `<p class="cn">Couplet ${at} of ${Object.keys(k.couplets).length}</p>`
+      + (c.hint ? `<p class="hint">${esc(c.hint)}</p>` : '')
+      + `<div class="leads">${c.leads.map((l,i)=>`<div class="lead" role="button" tabindex="0" data-i="${i}"><b>${at}${letter(i)}</b><span>${gloss(l.t)}</span></div>`).join('')}</div>`;
+  } else {
+    const r = k.results[at.slice(2)];
+    const label = {deadly:'Deadly poisonous',toxic:'Poisonous',avoid:'Not recommended',edible:'Edible (with expert confirmation)',other:'Not in this key',go:'Next step',noeat:'Do not eat'}[r.v];
+    const nk = r.next && KEYS.find(x=>x.id===r.next);
+    body = `<div class="res"><p class="cn">Result</p><h3>${esc(r.name)}</h3>${r.sci?`<i class="sci">${esc(r.sci)}</i>`:''}
+      <span class="badge b-${r.v}">${label}</span>
+      <p>${esc(r.t)}</p>${r.v==='edible'?`<p class="hint">${esc(k.note)}</p>`:''}
+      <div class="more">${r.sci?`<a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.sci.split(',')[0])}" target="_blank" rel="noopener">Compare photos on iNaturalist ↗</a>`:''}
+      ${nk?`<button class="tb${r.v==='go'?' go':''}" data-go="${nk.id}">Open the ${esc(nk.title.toLowerCase())} key</button>`:''}</div></div>`;
+  }
+  const trail = state.path.length ? `<div class="path"><h4>Your choices (tap one to go back to it)</h4><ol>${state.path.map(([c,i],n)=>`<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(k.couplets[c].leads[i].t)}</button></li>`).join('')}</ol></div>` : '';
+  $('run').innerHTML = `<div class="top"><h2>${esc(k.title)} <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small></h2>
+    <div class="tools"><button class="tb" id="back" ${state.path.length?'':'disabled'}>Back</button><button class="tb" id="restart" ${state.path.length?'':'disabled'}>Start over</button></div></div>
+    <p class="intro">${esc(k.intro)}</p>${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}${body}${trail}`;
+}
+
+function drawFull(){
+  const k = keyOf();
+  const dest = g => String(g).startsWith('r:') ? k.results[g.slice(2)].name : '→ ' + g;
+  $('fk').innerHTML = Object.entries(k.couplets).map(([n,c]) => c.leads.map((l,i)=>`<div><b>${n}${letter(i)}</b><span>${esc(l.t)}</span><em>${esc(dest(l.go))}</em></div>`).join('')).join('');
+}
+
+function draw(){ drawLib(); drawRun(); drawFull(); try{ if(location.hash.slice(1)!==state.key) history.replaceState(null,'','#'+state.key);}catch(e){} }
+
+/* ============ ACTIONS ============ */
+function pick(i){ state.path.push([here(), i]); draw(); $('run').scrollIntoView({block:'start',behavior:'smooth'}); }
+function openKey(id){ state = {key:id, path:[]}; draw(); }
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const g = t.closest('.g');
+  if (g){ e.stopPropagation(); showTip(g); return; }
+  hideTip();
+  const kc = t.closest('.kc'); if (kc) return openKey(kc.dataset.k);
+  const lead = t.closest('.lead'); if (lead) return pick(+lead.dataset.i);
+  const bk = t.closest('[data-back]'); if (bk){ state.path = state.path.slice(0, +bk.dataset.back); return draw(); }
+  const go = t.closest('[data-go]'); if (go) return openKey(go.dataset.go);
+  if (t.id==='back'){ state.path.pop(); draw(); }
+  if (t.id==='restart'){ state.path = []; draw(); }
+});
+document.addEventListener('keydown', e => {
+  const lead = e.target.closest?.('.lead');
+  if (lead && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(+lead.dataset.i); }
+  if (e.key==='Escape') hideTip();
+});
+
+/* Glossary tooltip */
+function showTip(btn){
+  const tip = $('tip'); tip.textContent = GLOSS[btn.dataset.t]; tip.style.display='block';
+  const r = btn.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = (r.bottom + 8 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 8 : r.bottom + 8) + 'px';
+}
+function hideTip(){ $('tip').style.display='none'; }
+addEventListener('scroll', hideTip, {passive:true});
+
+/* Open the key named in the link (#morels etc.) */
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (KEYS.some(k=>k.id===h) && h!==state.key) openKey(h); });
+
+/* Keep your place if the page reloads */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => state);
+function start(saved){
+  const h = location.hash.slice(1);
+  if (saved && saved.key) state = {key:saved.key, path:saved.path||[]};
+  if (KEYS.some(k=>k.id===h) && h!==state.key) state = {key:h, path:[]};
+  draw();
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? null);
+}
+</script>
+</body>
+</html>
