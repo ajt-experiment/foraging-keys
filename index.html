@@ -833,6 +833,28 @@ function gloss(text){
   return h;
 }
 
+/* Prefaces for a question that repeats something already answered before a hand-off.
+   The pick depends on the key and couplet, so it stays put when you go back and forth,
+   and back-to-back repeats get different wording. */
+const PREFACES = [
+  'One more time, just to be sure:',
+  'Let\'s double-check this one:',
+  'Quick confirmation before we go on:',
+  'Worth checking again:',
+  'Humor me and take one more look:',
+  'Same question, one more look:',
+  'Before we narrow it down, confirm this again:',
+  'A second look never hurts:',
+  'Just to confirm what you saw:',
+  'Let\'s make sure on this one:',
+  'Take another look, to be safe:',
+  'Checking again, to be certain:',
+  'Indulge me with one more check:'
+];
+function preface(keyId, at){
+  let h = 0; for (const ch of keyId) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return PREFACES[(h + at) % PREFACES.length];
+}
 /* ============ DRAW ============ */
 /* Card and heading names: every key gets "and lookalikes" except these. */
 const NO_LOOK = new Set(['start','agaricus']);
@@ -849,7 +871,7 @@ function drawRun(){
     const c = k.couplets[at];
     body = (via && at === 1 ? `<p class="handoff"><strong>Continued from ${esc(fullTitle(via.from))}.</strong> ${esc(via.r.t)}</p>` : '')
       + `<p class="cn">Couplet ${at} of ${Object.keys(k.couplets).length}</p>`
-      + (via && (via.r.recheck||[]).includes(+at) ? `<p class="recheck">One more time, just to be sure:</p>` : '')
+      + (via && (via.r.recheck||[]).includes(+at) ? `<p class="recheck">${esc(preface(k.id, +at))}</p>` : '')
       + (c.hint ? `<p class="hint">${esc(c.hint)}</p>` : '')
       + `<div class="leads">${c.leads.map((l,i)=>`<div class="lead" role="button" tabindex="0" data-i="${i}"><b>${at}${letter(i)}</b><span>${gloss(l.t)}</span></div>`).join('')}</div>`;
   } else {
