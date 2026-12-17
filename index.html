@@ -867,7 +867,7 @@ function drawRun(){
     prev = kid;
     return label + `<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(kk.couplets[c].leads[i].t)}</button></li>`;
   }).join('')}</ol></div>` : '';
-  $('run').innerHTML = `<button class="tb homebtn" id="home">← All keys</button>${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}<div class="top"><h2>${esc(fullTitle(k))} <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small></h2>
+  $('run').innerHTML = `<button class="tb homebtn" id="home">← All keys</button>${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}<div class="top"><h2>${esc(fullTitle(k))}${k.id==='start' ? '' : ` <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small>`}</h2>
     <div class="tools"><button class="tb" id="back" ${state.path.length?'':'disabled'}>Back</button><button class="tb" id="restart" ${state.path.length?'':'disabled'}>Start over</button></div></div>
     <p class="intro">${esc(k.intro).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p><div class="step">${body}</div>${trail}`;
 }
