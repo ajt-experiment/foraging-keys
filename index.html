@@ -43,7 +43,9 @@ header p{margin:0;opacity:.85;flex-basis:100%}
 .kc[data-k=start]{grid-column:1/-1;background:light-dark(#fbf0dc,#2c2616)}
 .kc[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .kc svg{flex:none;width:64px;height:64px}
-.kc svg.skull{width:52px;height:52px;margin-left:auto}
+.kc{position:relative}
+.kc svg.skull{position:absolute;right:10px;bottom:10px;width:26px;height:26px}
+.kc:has(svg.skull){padding-right:42px}
 #legend{grid-column:1/-1;margin:8px 0 0;display:grid;gap:8px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
 #legend span{display:flex;gap:10px;align-items:center}
 #legend svg{flex:none;width:30px;height:30px}
