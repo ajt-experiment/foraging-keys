@@ -32,7 +32,7 @@ header .ver{margin-left:auto;font-size:13px;opacity:.8;border:1px solid rgba(243
 </style>
 <header><div class="wrap">
   <h1>Foraging Keys</h1>
-  <span class="ver" title="Changes with every update">v20 · Dec 16, 6:40 PM</span>
+  <span class="ver" title="Changes with every update">v21 · Dec 16, 6:37 PM</span>
   <p>Step-by-step dichotomous keys: Pick the description that fits, two choices at a time.</p>
 </div></header>
 <div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Start here” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
@@ -106,6 +106,10 @@ body:not(.home) #lib{display:none}
 .path li b{color:var(--acc);margin-right:6px}
 .path li.tk{font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}
 .recheck{font-weight:700;color:var(--acc);margin:0 0 8px;font-size:17px}
+.callout{border:3px solid var(--bad);border-radius:14px;padding:16px 18px;margin:0 0 16px;background:light-dark(#fdecea,#3a1d1b)}
+.callout h3{font-size:clamp(26px,4vw,34px);color:var(--bad)}
+.callout .act{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;font-size:19px;line-height:1.45}
+.callout .act span{flex:none;font-size:24px;line-height:1.1}
 .handoff{border-left:4px solid var(--acc);background:light-dark(#fbf0dc,#2c2616);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 6px;font-size:15px}
 </style>
 <section id="run" aria-live="polite"></section>
@@ -395,7 +399,7 @@ const KEYS = [
     8:{leads:[
       {t:'In landscaping, wood chips, gardens or disturbed ground in towns', go:'r:importuna'},
       {t:'In natural mountain forest away from fires, in spring', go:'r:montane'}]},
-    9:{hint:'Not a true morel. To tell which false morel it is, slice it in half lengthwise, from the cap tip to the stem base, if you haven\'t already.',leads:[
+    9:{head:'Not a true morel', act:'Slice it in half lengthwise, from the cap tip to the stem base, if you haven\'t already. The inside shows which false morel it is.',leads:[
       {t:'Cap a small thimble or bell attached only at the very top of the stem, hanging free all the way around; stem stuffed with cottony fibers', go:10},
       {t:'Cap attached lower down, merging into the stem; stem hollow with one or more chambers, or solid', go:11}]},
     10:{leads:[
@@ -1002,6 +1006,7 @@ function drawRun(){
     body = (via && at === 1 ? `<p class="handoff"><strong>Continued from ${esc(fullTitle(via.from))}.</strong> ${esc(via.r.t)}</p>` : '')
       + `<p class="cn">Couplet ${at} of ${Object.keys(k.couplets).length}</p>`
       + (via && (via.r.recheck||[]).includes(+at) ? `<p class="recheck">${esc(preface(k.id, +at))}</p>` : '')
+      + (c.head ? `<div class="callout"><h3>${esc(c.head)}</h3>${c.act ? `<p class="act"><span aria-hidden="true">✂</span><strong>${gloss(c.act)}</strong></p>` : ''}</div>` : '')
       + (c.hint ? `<p class="hint">${gloss(c.hint)}</p>` : '')
       + `<div class="leads">${c.leads.map((l,i)=>`<div class="lead" role="button" tabindex="0" data-i="${i}"><b>${at}${letter(i)}</b><span>${gloss(l.t)}</span></div>`).join('')}</div>`
       + `<details class="unsure"><summary>Can't decide between these?</summary><p>There's no “not sure” option on purpose. This is a dichotomous key: Each lead in a pair describes the opposite of the other, so one of them should fit your mushroom. If neither seems to, it's usually one of these:</p><ul><li><strong>A word that isn't clear.</strong> Tap any underlined word for its meaning, or <button class="glink" data-gopen="">open the glossary</button>.</li><li><strong>A specimen that can't show the feature</strong>, because it's too old, dried out, rain-washed, chewed or missing its base. Look at a fresher one from the same patch.</li></ul><p>If you still can't choose, you can try each lead and compare where they lead, using the photos. If the two results don't agree, leave the mushroom unidentified.</p></details>`;
