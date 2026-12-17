@@ -32,7 +32,7 @@ header .ver{margin-left:auto;font-size:13px;opacity:.8;border:1px solid rgba(243
 </style>
 <header><div class="wrap">
   <h1>Foraging Keys</h1>
-  <span class="ver" title="Changes with every update">v22 · Dec 16, 6:38 PM</span>
+  <span class="ver" title="Changes with every update">v23 · Dec 16, 6:55 PM</span>
   <p>Step-by-step dichotomous keys: Pick the description that fits, two choices at a time.</p>
 </div></header>
 <div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Start here” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
@@ -179,7 +179,13 @@ const KEYS = [
   couplets:{
     1:{hint:'Have the whole mushroom in hand, dug up with the base intact, and turn it over.',leads:[
       {t:'An ordinary mushroom: A cap with gills, ridges or pores underneath', go:2},
-      {t:'Nothing underneath: The cap is a honeycomb of pits, or wrinkled, brain-like or saddle-shaped', go:'r:morels'}]},
+      {t:'Not an ordinary mushroom: No cap with gills, ridges or pores underneath', go:18}]},
+    18:{leads:[
+      {t:'A cap on a stem, with a honeycomb of pits, or wrinkled, brain-like or saddle-shaped', go:'r:morels'},
+      {t:'Something else', go:19}]},
+    19:{leads:[
+      {t:'A cup, saucer, ear or crown; an earth tongue, jelly baby or other small club; a hard black lump on wood; or a bright crust or mold on another mushroom', go:'r:cups'},
+      {t:'A puffball, shelf or bracket, coral, or anything else', go:'r:none'}]},
     2:{hint:'Turn it over and look at the underside of the cap.',leads:[
       {t:'A sponge-like layer of pores', go:'r:porcini'},
       {t:'Gills or ridges', go:3}]},
@@ -245,6 +251,7 @@ const KEYS = [
     agaricus:{name:'Use the field mushroom key',sci:'',v:'go',t:'Free gills turning chocolate brown and a ring point to Agaricus. The key screens out the common yellow stainers.',next:'agaricus',recheck:[1, 2]},
     cortinarius:{name:'Use the webcap key',sci:'',v:'go',t:'A cobweb veil and rusty spores mean Cortinarius. Some webcaps are deadly; the key is for recognizing them.',next:'cortinarius',recheck:[1]},
     ringed:{name:'Check the Amanita key',sci:'',v:'go',t:'Ringed mushrooms without a spicy smell aren\'t covered by their own key yet. Amanitas often have a ring, and their cup can break off or stay buried, so rule them out first.',next:'amanitas'},
+    cups:{name:'Use the cup fungus key',sci:'',v:'go',t:'Cups, tongues, clubs and crusts point to the ascomycetes. The key starts by ruling out jelly fungi.',next:'cups'},
     none:{name:'None of these keys fits yet',sci:'',v:'other',t:'Your mushroom belongs to a group the app doesn\'t cover yet. Compare photos on iNaturalist or bring it to a local mycological society identification table.'}
   },
   note:''
@@ -439,6 +446,94 @@ const KEYS = [
     montane:{name:'Natural black morels',sci:'Morchella snyderi, M. brunnea',v:'edible',t:'The non-burn black morels of western mountain forests. The two species need a microscope or DNA to separate. Edible when thoroughly cooked.'}
   },
   note:'All true morels make people sick raw or undercooked. Cook them thoroughly, and try a small amount the first time.'
+},
+{
+  id:'cups', risk:'deadly', title:'Cup fungi and other ascomycetes', latin:'Pezizales and relatives',
+  sub:'Orange peel, scarlet cup, earth tongues, jelly babies, the lobster mushroom and more',
+  intro:'Ascomycetes make their spores inside tiny sacs, usually on an open, upward-facing surface instead of on gills. This key covers the cup fungi and some of their odd relatives. Morels and false morels are ascomycetes too, but have their own key. Many of these are small, so look closely and note what they\'re growing on.',
+  icon:'<svg viewBox="0 0 64 64"><path d="M8 26c0 14 11 26 24 26s24-12 24-26c-6 4-15 6-24 6S14 30 8 26z" fill="#e4741c"/><ellipse cx="32" cy="26" rx="24" ry="7" fill="#f59a3b"/><ellipse cx="32" cy="27" rx="19" ry="4.5" fill="#d8611a"/><path d="M14 54c6 3 30 3 36 0" stroke="#7a5b3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  couplets:{
+    1:{hint:'Squeeze a piece gently between your fingers.',leads:[
+      {t:'Rubbery or jelly-like all the way through, springing back when pressed; no stalk; shaped like an ear, a brain or a blob, usually on wood', go:'r:jelly'},
+      {t:'Not jelly-like all through: A cup, saucer, ear, crown, club, tongue, a small cap on a stalk, a hard lump, or a growth on another mushroom', go:2}]},
+    2:{leads:[
+      {t:'A cup, saucer, disc, crown or ear, with the inner surface open to the air', go:3},
+      {t:'Something else: A club, tongue, finger or small head on a stalk; a hard black lump on wood; or a growth covering another mushroom', go:20}]},
+    3:{leads:[
+      {t:'Tiny cups, under 1.5 cm, holding egg-like pellets like a bird\'s nest', go:'r:birdsnest'},
+      {t:'No eggs inside', go:4}]},
+    4:{leads:[
+      {t:'On burned ground, the year after a fire; small cups, under 2 cm, orange-brown with a paler rim', go:'r:firecup'},
+      {t:'Not on a burn', go:5}]},
+    5:{leads:[
+      {t:'Inside bright red, orange or yellow', go:6},
+      {t:'Inside brown, tan, black, purple, lilac, green, blue-green, gray or white', go:10}]},
+    6:{leads:[
+      {t:'Small red-orange disc, under 1.5 cm, with a fringe of stiff dark hairs around the rim like eyelashes; on wet wood or soil', go:'r:eyelash'},
+      {t:'No eyelash-like hairs on the rim', go:7}]},
+    7:{leads:[
+      {t:'Inside scarlet red, outside whitish and felty; on hardwood sticks, sometimes half-buried; winter and spring', go:'r:scarlet'},
+      {t:'Inside orange or yellow', go:8}]},
+    8:{leads:[
+      {t:'Tiny bright yellow discs, a few millimeters across, crowded on bare wood or sticks', go:'r:yellowfairy'},
+      {t:'Orange cups 1 to 10 cm across, on soil', go:9}]},
+    9:{leads:[
+      {t:'Bright orange, thin and brittle like orange peel, often split or wavy; outside paler and frosted; on bare, disturbed soil along trails and roads, late fall to winter', go:'r:aleuria'},
+      {t:'Orange to yellow-orange, often stained blue-green on the edge or outside; in mountain conifer forests in spring, near melting snow', go:'r:caloscypha'}]},
+    10:{leads:[
+      {t:'Green or blue-green, tiny cups on bare wood that is often stained blue-green itself', go:'r:greenelf'},
+      {t:'Not green', go:11}]},
+    11:{leads:[
+      {t:'Inside lilac to purple; starts as a hollow, half-buried ball that splits open into a crown of pointed rays; spring, in mountain conifer forests', go:'r:crown'},
+      {t:'Not a purple crown', go:12}]},
+    12:{leads:[
+      {t:'Black or nearly black inside, often with a velvety outside; on buried sticks or in duff, winter to spring', go:'r:blackcup'},
+      {t:'Brown, tan, gray or white', go:13}]},
+    13:{leads:[
+      {t:'Cup on a short, thick stalk whose ribs run up onto the outside of the cup like veins', go:'r:vinegar'},
+      {t:'No ribbed stalk', go:14}]},
+    14:{leads:[
+      {t:'Tall, ear-shaped cups like rabbit ears, split down one side; tan to yellow-brown; in conifer duff', go:'r:otidea'},
+      {t:'Bowl- or saucer-shaped, not split down one side; brown to tan', go:'r:peziza'}]},
+    20:{leads:[
+      {t:'Growing over another mushroom, turning it into a bright orange-red crust or a yellow, powdery mold', go:21},
+      {t:'Not on another mushroom', go:22}]},
+    21:{leads:[
+      {t:'Bright orange-red crust covering a firm white gilled mushroom; the gills reduced to blunt ridges', go:'r:lobster'},
+      {t:'White, then yellow to golden powdery mold covering a bolete', go:'r:boletemold'}]},
+    22:{leads:[
+      {t:'Hard, woody or like charcoal: Black lumps, or thin black sticks with white tips, on dead wood', go:23},
+      {t:'Soft, rubbery or fleshy: A tongue, club or small cap on a stalk, on soil or moss', go:24}]},
+    23:{leads:[
+      {t:'Thin, flattened, antler-like sticks, black below with white powdery tips; on rotting wood', go:'r:candlesnuff'},
+      {t:'Round, hard, dark brown to black lumps, with concentric rings inside when cut; on dead hardwood', go:'r:crampball'}]},
+    24:{leads:[
+      {t:'Small, slimy, yellow-green to olive cap on a yellowish stalk; usually in clusters on soil or moss', go:'r:jellybabies'},
+      {t:'Black, flattened tongue or club, dry to slightly slimy; in moss or grass', go:'r:earthtongue'}]}
+  },
+  results:{
+    jelly:{name:'Jelly fungi',sci:'Tremella, Auricularia and relatives',v:'other',t:'Not cup fungi. Witch\'s butter, wood ears and other jelly fungi are basidiomycetes, the group that includes gilled mushrooms. One exception: Purple jelly drops (Ascocoryne) are ascomycetes, but they look like jelly fungi and aren\'t covered here.'},
+    birdsnest:{name:'Bird\'s nest fungi',sci:'Cyathus, Crucibulum and Nidula',v:'other',t:'Not ascomycetes, but often found by people looking for cups. The "eggs" are packets of spores, splashed out by raindrops. Common on wood chips and dead plant stems.'},
+    firecup:{name:'Fire cup',sci:'Geopyxis carbonaria',v:'avoid',t:'One of several small cups that appear on burned ground, often by the thousands, the spring after a fire. Too small and thin to be worth eating.'},
+    eyelash:{name:'Eyelash cup',sci:'Scutellinia scutellata',v:'avoid',t:'Tiny red-orange discs with a ring of dark hairs; a hand lens shows the "eyelashes" best. Several species need a microscope to separate. Too small to eat.'},
+    scarlet:{name:'Scarlet cup',sci:'Sarcoscypha coccinea',v:'avoid',t:'A brilliant red cup on hardwood sticks, fruiting late in the season, seldom before January in California. In North America, this species proper occurs only in California and the Pacific Northwest. Sometimes eaten, but it\'s small and not generally recommended.'},
+    yellowfairy:{name:'Yellow fairy cups',sci:'Calycina citrina (formerly Bisporella citrina)',v:'avoid',t:'Crowds of tiny lemon-yellow discs on bare, decaying wood. Also called lemon discos. Far too small to eat.'},
+    aleuria:{name:'Orange peel fungus',sci:'Aleuria aurantia',v:'edible',t:'Bright orange cups on bare, disturbed soil along paths and dirt roads, from November through January in California. Edible, but thin and of little value.'},
+    caloscypha:{name:'Spring orange peel',sci:'Caloscypha fulgens',v:'avoid',t:'An orange to yellow-orange cup of mountain conifer forests in spring, near snowmelt. The blue-green staining tells it from the orange peel fungus, which grows in fall and winter at lower elevations. Not recommended.'},
+    greenelf:{name:'Green elfcup',sci:'Chlorociboria aeruginascens',v:'avoid',t:'The tiny cups are less often seen than the blue-green wood they stain, prized by woodworkers. Too small to eat.'},
+    crown:{name:'Pink crown, or violet crown-cup',sci:'Sarcosphaera coronaria',v:'deadly',t:'Develops underground as a hollow ball, then splits into a crown with a lilac to purple lining. Once eaten, but it can soak up large amounts of arsenic from soil, and it has caused poisonings, including a death in Switzerland in the 1920s. DNA work suggests the North American ones are separate species.'},
+    blackcup:{name:'Black cups',sci:'Plectania and Pseudoplectania species',v:'avoid',t:'Black, often velvety-outside cups on buried sticks or in duff from winter into spring, some near melting snow in the mountains. Several species, separated by details such as hairs and spores. Not recommended.'},
+    vinegar:{name:'Vinegar cup, or ribbed-stalk cup',sci:'Helvella acetabulum',v:'avoid',t:'A brown cup on a short whitish stalk, with ribs that run up the outside of the cup like the ribs of a leaf. A relative of the elfin saddles, which contain traces of gyromitrin. Not recommended.'},
+    otidea:{name:'Rabbit ears',sci:'Otidea species',v:'avoid',t:'Tall, ear-shaped cups split down one side, in conifer duff. Several look-alike species. Not recommended.'},
+    peziza:{name:'Brown cup fungi',sci:'Peziza species',v:'avoid',t:'Brown to tan cups on soil, rotting wood, wood chips, manure or even damp basement walls. Many species that need a microscope to separate. Some cause stomach upset, especially raw, so they\'re best left alone.'},
+    lobster:{name:'Lobster mushroom',sci:'Hypomyces lactifluorum',v:'edible',t:'Not a mushroom on its own: A mold that takes over a brittlegill or milk cap, often the short-stemmed russula, and turns it orange-red and firm. Eat only firm, fresh ones, and only after an expert confirms it. The mushroom underneath can\'t be identified once it\'s covered.'},
+    boletemold:{name:'Bolete eater',sci:'Hypomyces chrysospermus',v:'avoid',t:'A mold that covers boletes, first white, then bright yellow to golden as it makes spores. Don\'t eat the bolete underneath.'},
+    candlesnuff:{name:'Candlesnuff fungus',sci:'Xylaria hypoxylon',v:'avoid',t:'Thin, tough sticks like a snuffed candle wick, black at the base and white and powdery at the tips. On rotting wood all year. Inedible.'},
+    crampball:{name:'Cramp balls, or King Alfred\'s cakes',sci:'Daldinia species',v:'avoid',t:'Hard black lumps on dead hardwood, with concentric growth rings inside when cut. Used as tinder. Inedible.'},
+    jellybabies:{name:'Jelly babies',sci:'Leotia lubrica',v:'avoid',t:'Small, slimy, yellow-green to olive caps on yellowish stalks, often in clusters. Not jelly fungi, despite the name: They\'re ascomycetes. Not recommended.'},
+    earthtongue:{name:'Black earth tongues',sci:'Geoglossum and relatives',v:'avoid',t:'Black, flattened tongues or clubs in moss and grass. Telling the genera apart takes a microscope. Inedible.'}
+  },
+  note:'This key is for recognition. Most of these are small or not worth eating, and the pink crown has killed people. Eat nothing here without an expert\'s confirmation.'
 },
 {
   id:'candycaps', risk:'deadly', title:'Candy caps', latin:'Lactarius rubidus & rufulus',
@@ -988,7 +1083,7 @@ function preface(keyId, at){
 }
 /* ============ DRAW ============ */
 /* Card and heading names: every key gets "and lookalikes" except these. */
-const NO_LOOK = new Set(['start','agaricus']);
+const NO_LOOK = new Set(['start','agaricus','cups']);
 const fullTitle = k => NO_LOOK.has(k.id) ? k.title : (k.id==='craterellus' ? 'Trumpets, yellowfoot and lookalikes' : k.title + ' and lookalikes');
 const SKULL_RED = '<svg class="skull" viewBox="0 0 64 64" role="img" aria-label="Poisonous"><g fill="#c62828"><g transform="rotate(30 32 47)"><rect x="14" y="44.5" width="36" height="5" rx="2.5"/><circle cx="14" cy="43.5" r="3.5"/><circle cx="14" cy="50.5" r="3.5"/><circle cx="50" cy="43.5" r="3.5"/><circle cx="50" cy="50.5" r="3.5"/></g><g transform="rotate(-30 32 47)"><rect x="14" y="44.5" width="36" height="5" rx="2.5"/><circle cx="14" cy="43.5" r="3.5"/><circle cx="14" cy="50.5" r="3.5"/><circle cx="50" cy="43.5" r="3.5"/><circle cx="50" cy="50.5" r="3.5"/></g></g><g fill="#c62828" stroke="var(--card)" stroke-width="3" paint-order="stroke"><path d="M32 4C22 4 15 11 15 20c0 6 3 10 7 12v6c0 2 1.5 3 3 3h14c1.5 0 3-1 3-3v-6c4-2 7-6 7-12C49 11 42 4 32 4z"/></g><g fill="var(--card)"><ellipse cx="25.5" cy="20" rx="4.5" ry="5"/><ellipse cx="38.5" cy="20" rx="4.5" ry="5"/><path d="M32 26l-2.5 5h5z"/><rect x="27" y="35" width="1.6" height="6"/><rect x="31.2" y="35" width="1.6" height="6"/><rect x="35.4" y="35" width="1.6" height="6"/></g></svg>';
 const SKULL_YEL = SKULL_RED.replace(/#c62828/g,'#d9a400').replace('aria-label="Poisonous"','aria-label="Has lookalikes that make people sick"');
@@ -1049,6 +1144,7 @@ const REFS = {
   cortinarius:'Duffy, <i>Toxic Fungi of Western North America</i> (Cortinarius and orellanine chapters); MushroomExpert.com, genus Cortinarius; Beaty Biodiversity Museum (<i>C. violaceus</i>, <i>C. traganus</i>).',
   inkycaps:'Van de Bogart (1976), the genus Coprinus in western North America; MykoWeb, <i>California Fungi</i>; Beaty Biodiversity Museum (<i>Coprinus comatus</i>).',
   oysters:'University of Florida IFAS, <i>Oyster Mushrooms (Pleurotus species) of Florida</i>; Beaty Biodiversity Museum (<i>Pleurotus pulmonarius</i>, <i>Pleurocybella porrigens</i>); MykoWeb, <i>California Fungi</i>.',
+  cups:'Beug, Bessette &amp; Bessette (2014), <i>Ascomycete Fungi of North America</i>; Harrington (1990), Sarcoscypha in North America, Mycotaxon; MykoWeb, <i>California Fungi</i> (Aleuria, Sarcoscypha, Sarcosphaera); MushroomExpert.com, cup fungi.',
   amanitas:'Thiers (1982), <i>Agaricales of California 1: Amanitaceae</i>; Schwarz (2011), Key to Amanita of the central and northern California coast; Duffy, <i>Toxic Fungi of Western North America</i>.'
 };
 function drawRefs(){
