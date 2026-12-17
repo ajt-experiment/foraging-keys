@@ -834,26 +834,36 @@ function gloss(text){
 }
 
 /* Prefaces for a question that repeats something already answered before a hand-off.
-   The pick depends on the key and couplet, so it stays put when you go back and forth,
-   and back-to-back repeats get different wording. */
+   Each names what is being re-checked. The wording depends on the key and couplet,
+   so it stays put when you go back and forth, and back-to-back repeats differ. */
+const RECHECK_WHAT = {
+  'morels:1':'cap', 'porcini:1':'underside of the cap', 'chanterelles:1':'gills',
+  'candycaps:1':'latex', 'lactarius:1':'stem base', 'lactarius:2':'latex',
+  'russula:1':'stem base', 'russula:2':'latex', 'russula:3':'way the stem breaks',
+  'matsutake:1':'stem base', 'matsutake:4':'smell', 'inkycaps:1':'gills',
+  'agaricus:1':'stem base and gill color', 'agaricus:2':'gill color',
+  'cortinarius:1':'spore print', 'craterellus:1':'underside of the cap',
+  'oysters:1':'spore print', 'armillaria:1':'spore print', 'blewits:1':'spore print'
+};
 const PREFACES = [
-  'One more time, just to be sure:',
-  'Let\'s double-check this one:',
-  'Quick confirmation before we go on:',
-  'Worth checking again:',
-  'Humor me and take one more look:',
-  'Same question, one more look:',
-  'Before we narrow it down, confirm this again:',
-  'A second look never hurts:',
-  'Just to confirm what you saw:',
-  'Let\'s make sure on this one:',
-  'Take another look, to be safe:',
-  'Checking again, to be certain:',
-  'Indulge me with one more check:'
+  w => `Now let's re-check the ${w}, just to be sure.`,
+  w => `Let's go over the ${w} once more, just to be safe.`,
+  w => `Let's double-check the ${w}.`,
+  w => `Before we go further, confirm the ${w} again.`,
+  w => `Quick re-check of the ${w}:`,
+  w => `Humor me and check the ${w} once more.`,
+  w => `Same question about the ${w}, one more time.`,
+  w => `Worth confirming the ${w} again.`,
+  w => `Check the ${w} again, to be certain.`,
+  w => `Let's make sure about the ${w}.`,
+  w => `A second look at the ${w} never hurts.`,
+  w => `Indulge me with one more check of the ${w}.`,
+  w => `Just to confirm what you saw, check the ${w} again.`
 ];
 function preface(keyId, at){
+  const what = RECHECK_WHAT[keyId + ':' + at] || 'answer';
   let h = 0; for (const ch of keyId) h = (h * 31 + ch.charCodeAt(0)) % 997;
-  return PREFACES[(h + at) % PREFACES.length];
+  return PREFACES[(h + at) % PREFACES.length](what);
 }
 /* ============ DRAW ============ */
 /* Card and heading names: every key gets "and lookalikes" except these. */
