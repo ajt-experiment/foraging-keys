@@ -96,6 +96,8 @@ body:not(.home) #lib{display:none}
 .path li button{all:unset;cursor:pointer;display:block;font-size:15px;padding:4px 0}
 .path li button:hover{text-decoration:underline}
 .path li b{color:var(--acc);margin-right:6px}
+.path li.tk{font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}
+.handoff{border-left:4px solid var(--acc);background:light-dark(#fbf0dc,#2c2616);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 6px;font-size:15px}
 </style>
 <section id="run" aria-live="polite"></section>
 
@@ -126,13 +128,13 @@ footer{color:var(--mute);font-size:14px;padding-bottom:30px}
 const KEYS = [
 {
   id:'start', title:'Start here', latin:'or jump to a genus below if you know it',
-  sub:'A few quick questions that send you to the right key',
-  intro:'Not sure which key fits your mushroom? Answer these and you\'ll be handed off to the right one. Before you start, dig the whole mushroom up, base and all: loosen the soil around it with a knife or trowel and lift it out. Don\'t cut or snap it off at the ground. The bottom of the stem is how you rule out deadly amanitas.',
+  sub:'Basic questions that lead straight into the right key',
+  intro:'Not sure what you have? Start with these basic questions; when they narrow it down, you\'ll carry straight on into the right key\'s questions. Before you start, dig the whole mushroom up, base and all: loosen the soil around it with a knife or trowel and lift it out. Don\'t cut or snap it off at the ground. The bottom of the stem is how you rule out deadly amanitas.',
   icon:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e8902a"/><path d="M32 14l6 18-6 18-6-18z" fill="#fffdf7"/><path d="M32 32l6 0-6 18z" fill="#1b261d" opacity=".25"/><circle cx="32" cy="32" r="3" fill="#1b261d"/></svg>',
   couplets:{
-    1:{hint:'Have the whole mushroom in hand, dug up with the base intact.',leads:[
-      {t:'Cap honeycombed with pits, or brain-like, wrinkled or saddle-shaped with nothing underneath', go:'r:morels'},
-      {t:'An ordinary cap with something underneath: gills, ridges or pores', go:2}]},
+    1:{hint:'Have the whole mushroom in hand, dug up with the base intact, and turn it over.',leads:[
+      {t:'An ordinary mushroom: a cap with gills, ridges or pores underneath', go:2},
+      {t:'Nothing underneath: the cap is a honeycomb of pits, or wrinkled, brain-like or saddle-shaped', go:'r:morels'}]},
     2:{hint:'Turn it over and look at the underside of the cap.',leads:[
       {t:'A sponge-like layer of pores', go:'r:porcini'},
       {t:'Gills or ridges', go:3}]},
@@ -799,15 +801,25 @@ const GLOSS = {
 /* ============ STATE ============ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state = {key:'start', path:[], home:true};   // path = list of [couplet, leadIndex] choices
-const keyOf = () => KEYS.find(k => k.id === state.key) || KEYS[0];
+let state = {key:'start', path:[], home:true};   // path = list of [keyId, couplet, leadIndex] choices
+const keyById = id => KEYS.find(k => k.id === id) || KEYS[0];
 const letter = i => 'abcdefgh'[i];
 
-/* Where are we now? Follow the path from couplet 1. */
-function here(){
-  const k = keyOf(); let at = 1;
-  for (const [c,i] of state.path) at = k.couplets[c].leads[i].go;
-  return at;  // a couplet number, or "r:resultId"
+/* Where are we now? Start at couplet 1 of the opened key and replay each choice.
+   A "go" result (one key handing off to another) is followed automatically,
+   so the user lands straight on the next key's first question. */
+function walk(){
+  let k = keyById(state.key), at = 1, via = null;
+  const follow = () => {
+    while (String(at).startsWith('r:')){
+      const r = k.results[at.slice(2)];
+      if (!(r && r.v === 'go' && r.next)) break;
+      via = {from: k, r}; k = keyById(r.next); at = 1;
+    }
+  };
+  follow();
+  for (const [, c, i] of state.path){ at = k.couplets[c].leads[i].go; follow(); }
+  return {k, at, via};  // current key, a couplet number or "r:resultId", and the last hand-off
 }
 
 /* Wrap glossary words in tappable buttons. */
@@ -830,11 +842,12 @@ function drawLib(){
 }
 
 function drawRun(){
-  const k = keyOf(), at = here(), done = String(at).startsWith('r:');
+  const {k, at, via} = walk(), done = String(at).startsWith('r:');
   let body = '';
   if (!done){
     const c = k.couplets[at];
-    body = `<p class="cn">Couplet ${at} of ${Object.keys(k.couplets).length}</p>`
+    body = (via && at === 1 ? `<p class="handoff"><strong>Continued from ${esc(fullTitle(via.from))}.</strong> ${esc(via.r.t)}</p>` : '')
+      + `<p class="cn">Couplet ${at} of ${Object.keys(k.couplets).length}</p>`
       + (c.hint ? `<p class="hint">${esc(c.hint)}</p>` : '')
       + `<div class="leads">${c.leads.map((l,i)=>`<div class="lead" role="button" tabindex="0" data-i="${i}"><b>${at}${letter(i)}</b><span>${gloss(l.t)}</span></div>`).join('')}</div>`;
   } else {
@@ -848,7 +861,12 @@ function drawRun(){
       <div class="more">${r.sci?`<a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.sci.split(',')[0])}" target="_blank" rel="noopener">See more photos on iNaturalist ↗</a>`:''}
       ${nk?`<button class="tb${r.v==='go'?' go':''}" data-go="${nk.id}">Open the ${esc(nk.title.toLowerCase())} key</button>`:''}</div></div>`;
   }
-  const trail = state.path.length ? `<div class="path"><h4>Your choices (tap one to go back to it)</h4><ol>${state.path.map(([c,i],n)=>`<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(k.couplets[c].leads[i].t)}</button></li>`).join('')}</ol></div>` : '';
+  let prev = null;
+  const trail = state.path.length ? `<div class="path"><h4>Your choices (tap one to go back to it)</h4><ol>${state.path.map(([kid,c,i],n)=>{
+    const kk = keyById(kid), label = kid !== prev ? `<li class="tk">${esc(fullTitle(kk))}</li>` : '';
+    prev = kid;
+    return label + `<li><button data-back="${n}"><b>${c}${letter(i)}</b>${esc(kk.couplets[c].leads[i].t)}</button></li>`;
+  }).join('')}</ol></div>` : '';
   $('run').innerHTML = `<button class="tb homebtn" id="home">← All keys</button>${k.alert?`<p class="alert">${esc(k.alert)}</p>`:''}<div class="top"><h2>${esc(fullTitle(k))} <small style="font-size:.55em;color:var(--mute)"><i>${esc(k.latin)}</i></small></h2>
     <div class="tools"><button class="tb" id="back" ${state.path.length?'':'disabled'}>Back</button><button class="tb" id="restart" ${state.path.length?'':'disabled'}>Start over</button></div></div>
     <p class="intro">${esc(k.intro).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p><div class="step">${body}</div>${trail}`;
@@ -877,7 +895,7 @@ function drawRefs(){
   const tail = ' Colors vary with age and weather, and many species can only be separated with a microscope or DNA. Photos come from iNaturalist and are credited under each one.';
   $('refs').innerHTML = state.home
     ? 'Keys written for West Coast species, California to the Pacific Northwest. General references: ' + REFS.start + tail
-    : '<strong>Sources for this key:</strong> ' + (REFS[state.key] || REFS.start) + tail;
+    : '<strong>Sources for this key:</strong> ' + (REFS[walk().k.id] || REFS.start) + tail;
 }
 /* ============ PHOTOS ============
    Each result shows one openly licensed photo from iNaturalist, with the
@@ -922,7 +940,7 @@ async function loadPhoto(){
 }
 
 function drawFull(){
-  const k = keyOf();
+  const k = walk().k;
   const dest = g => String(g).startsWith('r:') ? k.results[g.slice(2)].name : '→ ' + g;
   $('fk').innerHTML = Object.entries(k.couplets).map(([n,c]) => c.leads.map((l,i)=>`<div><b>${n}${letter(i)}</b><span>${esc(l.t)}</span><em>${esc(dest(l.go))}</em></div>`).join('')).join('');
 }
@@ -931,7 +949,7 @@ function draw(){ document.body.classList.toggle('home', !!state.home); if (state
 function toTop(){ if (state.home) window.scrollTo({top:0}); else $('run').scrollIntoView({block:'start'}); }
 
 /* ============ ACTIONS ============ */
-function pick(i){ state.path.push([here(), i]); draw(); toTop(); }
+function pick(i){ const w = walk(); state.path.push([w.k.id, w.at, i]); draw(); toTop(); }
 function openKey(id){ state = {key:id, path:[], home:false}; $('full').open = false; draw(); toTop(); }
 function goHome(){ state.home = true; draw(); toTop(); }
 
@@ -972,7 +990,7 @@ const hot = window.claude?.hot;
 hot?.snapshot?.(() => state);
 function start(saved){
   const h = location.hash.slice(1);
-  if (saved && saved.key) state = {key:saved.key, path:saved.path||[], home:saved.home!==false};
+  if (saved && saved.key) state = {key:saved.key, path:(saved.path||[]).map(p => p.length === 2 ? [saved.key, ...p] : p), home:saved.home!==false};
   if (KEYS.some(k=>k.id===h) && (h!==state.key || state.home)) state = {key:h, path:[], home:false};
   if (h==='home') state.home = true;
   draw();
