@@ -122,7 +122,12 @@ body:not(.gl) #gloss{display:none}
 #gloss figure svg{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 #gloss figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 #gloss dl{margin:18px 0 0}
-#gloss dt{font-family:"Familjen Grotesk";font-size:19px;font-weight:700;margin-top:16px;scroll-margin-top:12px}
+#gloss .az{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:2px;background:var(--card);padding:8px 0;margin:18px 0 0;border-bottom:1px solid var(--line)}
+#gloss .az button,#gloss .az span{min-width:32px;min-height:36px;display:grid;place-items:center;font-weight:600;border-radius:8px}
+#gloss .az button{all:unset;cursor:pointer;min-width:32px;min-height:36px;display:grid;place-items:center;font-weight:700;border-radius:8px;color:var(--ink)}
+#gloss .az button:hover,#gloss .az button:focus-visible{background:var(--acc);color:#1b261d}
+#gloss .az span{color:var(--line)}
+#gloss dt{font-family:"Familjen Grotesk";font-size:19px;font-weight:700;margin-top:16px;scroll-margin-top:96px}
 #gloss dt small{font-family:Figtree;font-weight:400;color:var(--mute);font-size:14px}
 #gloss dd{margin:4px 0 0;max-width:68ch}
 #gloss dt.xref{font-size:16px;font-weight:600;margin-top:10px}
@@ -1109,14 +1114,18 @@ function drawGloss(){
     for (const a of (e.aka||[])) rows.push({k:a, x:e});
   }
   rows.sort((a,b) => a.k.localeCompare(b.k));
+  const letters = new Set(rows.map(r => r.k[0].toUpperCase()));
+  const seen = new Set();
+  for (const r of rows){ const L = r.k[0].toUpperCase(); if (!seen.has(L)){ seen.add(L); r.first = L; } }
   const back = state.home ? '← All keys' : '← Back to ' + esc(fullTitle(walk().k));
   $('gloss').innerHTML = `<button class="tb homebtn" data-gclose="">${back}</button><h2>Glossary</h2>
     <p class="intro">Words used in the keys, with their technical names in parentheses. Where a photo can show the feature, there's an example species: tap “Show a photo,” or see more on iNaturalist.</p>
     <div class="figs"><figure>${ANAT_SVG}<figcaption>Parts of a mushroom, drawn as an amanita, which has all of them. Most mushrooms have only some.</figcaption></figure>
     <figure>${ATT_SVG}<figcaption>Gill attachment: how the gills meet the stem, seen in a mushroom cut in half from top to bottom.</figcaption></figure></div>
+    <nav class="az" aria-label="Jump to a letter">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L => letters.has(L) ? `<button data-gletter="${L}">${L}</button>` : `<span aria-hidden="true">${L}</span>`).join('')}</nav>
     <dl>${rows.map(r => r.x
-      ? `<dt class="xref">${esc(r.k)} <small>see <button class="glink" data-gjump="${gid(r.x)}">${esc(r.x.t)}</button></small></dt>`
-      : `<dt id="${gid(r.e)}">${esc(r.e.t)}${r.e.aka ? ` <small>(${r.e.aka.map(esc).join(', ')})</small>` : ''}</dt><dd>${esc(r.e.d)}${r.e.ex ? `<div class="ex">Example: <i>${esc(r.e.ex)}</i> (${esc(r.e.exn)}). Look at ${esc(r.e.look)}. <button class="tb" data-gphoto="${gid(r.e)}">Show a photo</button> <a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.e.ex)}" target="_blank" rel="noopener">See more photos on iNaturalist ↗</a></div>` : ''}</dd>`).join('')}</dl>`;
+      ? `<dt class="xref"${r.first?` data-l="${r.first}"`:''}>${esc(r.k)} <small>see <button class="glink" data-gjump="${gid(r.x)}">${esc(r.x.t)}</button></small></dt>`
+      : `<dt id="${gid(r.e)}"${r.first?` data-l="${r.first}"`:''}>${esc(r.e.t)}${r.e.aka ? ` <small>(${r.e.aka.map(esc).join(', ')})</small>` : ''}</dt><dd>${esc(r.e.d)}${r.e.ex ? `<div class="ex">Example: <i>${esc(r.e.ex)}</i> (${esc(r.e.exn)}). Look at ${esc(r.e.look)}. <button class="tb" data-gphoto="${gid(r.e)}">Show a photo</button> <a href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(r.e.ex)}" target="_blank" rel="noopener">See more photos on iNaturalist ↗</a></div>` : ''}</dd>`).join('')}</dl>`;
 }
 function gJump(id){
   const el = document.getElementById(id); if (!el) return;
@@ -1156,6 +1165,7 @@ document.addEventListener('click', e => {
   hideTip();
   if (t.closest('[data-gclose]')) return closeGloss();
   const gj = t.closest('[data-gjump]'); if (gj) return gJump(gj.dataset.gjump);
+  const gl = t.closest('[data-gletter]'); if (gl){ const el = document.querySelector(`#gloss dt[data-l="${gl.dataset.gletter}"]`); if (el){ el.scrollIntoView({block:'start'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); } return; }
   const gp = t.closest('[data-gphoto]'); if (gp) return gPhoto(gp);
   const kc = t.closest('.kc'); if (kc) return openKey(kc.dataset.k);
   const lead = t.closest('.lead'); if (lead) return pick(+lead.dataset.i);
