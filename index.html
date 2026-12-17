@@ -26,11 +26,13 @@ header{background:var(--moss);color:#f3efe2}
 header .wrap{display:flex;align-items:center;gap:14px;padding-block:18px;flex-wrap:wrap}
 header h1{font-size:clamp(28px,5vw,40px)}
 header p{margin:0;opacity:.85;flex-basis:100%}
+header .ver{margin-left:auto;font-size:13px;opacity:.8;border:1px solid rgba(243,239,226,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .warn{background:#3a2a12;color:#ffe3b8;font-size:14px}
 .warn .wrap{padding-block:10px}
 </style>
 <header><div class="wrap">
   <h1>Foraging Keys</h1>
+  <span class="ver" title="Changes with every update">v20 · Dec 16, 6:40 PM</span>
   <p>Step-by-step dichotomous keys: Pick the description that fits, two choices at a time.</p>
 </div></header>
 <div class="warn"><div class="wrap"><strong>An ID aid, not a verdict.</strong> Not sure where to begin? Use “Start here” first. Never eat a wild mushroom on the strength of this app. Confirm every find in person with an experienced identifier or your local mycological society.</div></div>
@@ -365,16 +367,16 @@ const KEYS = [
 },
 {
   id:'morels', risk:'deadly', title:'Morels', latin:'Morchella',
-  sub:'Yellow, black, burn and landscape morels, plus false morels',
-  intro:'For spring mushrooms with a pitted, honeycomb-like cap. The single most important step is slicing one in half from top to bottom.',
+  sub:'Yellow, black, burn and landscape morels, plus false morels and elfin saddles',
+  intro:'For spring mushrooms with a pitted, honeycomb-like cap, and the false morels and elfin saddles that resemble them, some of which come up in fall and winter. The single most important step is slicing one in half from top to bottom.',
   icon:'<svg viewBox="0 0 64 64"><path d="M32 4c12 6 16 20 14 34H18C16 24 20 10 32 4z" fill="#6b5232"/><path d="M24 14h16M21 22h22M19 30h26M27 8l-3 30M37 8l3 30M32 5v33" stroke="#d7c49a" stroke-width="2"/><path d="M22 38h20l-2 20H24z" fill="#efe6c8"/></svg>',
   couplets:{
     1:{leads:[
       {t:'Cap covered in pits and ridges like a honeycomb', go:2},
-      {t:'Cap wrinkled, brain-like, lobed or saddle-shaped, without true pits', go:'r:falsemorel'}]},
+      {t:'Cap wrinkled, brain-like, lobed or saddle-shaped, without true pits', go:9}]},
     2:{hint:'Slice it lengthwise, from the cap tip to the stem base.',leads:[
       {t:'Inside is one continuous hollow chamber from cap tip through the stem; cap fused to the stem at its base (or halfway down)', go:3},
-      {t:'Cap attached only at the very top, hanging free like a thimble; or the stem is stuffed with cottony fibers; or there are several chambers', go:'r:falsemorel'}]},
+      {t:'Cap attached only at the very top, hanging free like a thimble; or the stem is stuffed with cottony fibers; or there are several chambers', go:9}]},
     3:{leads:[
       {t:'Cap attached about halfway up, its lower half hanging free like a skirt; cap small for its long stem', go:'r:populiphila'},
       {t:'Cap attached at its bottom edge', go:4}]},
@@ -392,10 +394,38 @@ const KEYS = [
       {t:'Not on a burn', go:8}]},
     8:{leads:[
       {t:'In landscaping, wood chips, gardens or disturbed ground in towns', go:'r:importuna'},
-      {t:'In natural mountain forest away from fires, in spring', go:'r:montane'}]}
+      {t:'In natural mountain forest away from fires, in spring', go:'r:montane'}]},
+    9:{hint:'Not a true morel. To tell which false morel it is, slice it in half lengthwise, from the cap tip to the stem base, if you haven\'t already.',leads:[
+      {t:'Cap a small thimble or bell attached only at the very top of the stem, hanging free all the way around; stem stuffed with cottony fibers', go:10},
+      {t:'Cap attached lower down, merging into the stem; stem hollow with one or more chambers, or solid', go:11}]},
+    10:{leads:[
+      {t:'Cap wrinkled, with ridges running from top to bottom', go:'r:bohemica'},
+      {t:'Cap smooth or only faintly wrinkled', go:'r:conica'}]},
+    11:{leads:[
+      {t:'Stem deeply fluted, with lengthwise ribs and holes or pockets, like a celery stalk; cap thin, gray, black, white or cream', go:12},
+      {t:'Stem not deeply fluted: Smooth, or with a few shallow folds; cap brown, reddish-brown or tan', go:13}]},
+    12:{leads:[
+      {t:'Cap white to cream', go:'r:pale'},
+      {t:'Cap gray to black', go:14}]},
+    14:{leads:[
+      {t:'With oaks; late winter to spring', go:'r:dryophila'},
+      {t:'With conifers such as pine and Douglas-fir; fall to early winter', go:'r:vespertina'}]},
+    13:{leads:[
+      {t:'Cap saddle-shaped with 2 to 4 lobes, smooth to slightly wrinkled; in fall, on or near rotting conifer wood', go:'r:infula'},
+      {t:'Cap brain-like and deeply wrinkled; in spring, on the ground', go:15}]},
+    15:{leads:[
+      {t:'Cap reddish-brown to dark brown; stem slimmer than the cap; conifer forests at low to middle elevations', go:'r:esculenta'},
+      {t:'Cap tan to yellowish-brown; stem massive, short, thick and whitish; in the mountains near melting snowbanks', go:'r:montana'}]}
   },
   results:{
-    falsemorel:{name:'False morel',sci:'Gyromitra or Verpa',v:'deadly',t:'Gyromitra contain gyromitrin, which can damage the liver and nervous system and has caused deaths. Verpa (thimble morel) poisons some people. The slice test is the surest way to tell them from true morels.'},
+    bohemica:{name:'Wrinkled thimble morel',sci:'Verpa bohemica',v:'toxic',t:'An early-spring false morel, often along streams with cottonwoods. Some people eat it, but it has made others sick, with stomach upset and loss of coordination. The free-hanging cap and cottony stem tell it from a half-free morel, whose cap is fused halfway down.'},
+    conica:{name:'Smooth thimble morel',sci:'Verpa conica',v:'toxic',t:'A small spring false morel with a smooth brown thimble cap on a pale stem. Treat it like the wrinkled thimble morel: not to be eaten.'},
+    esculenta:{name:'False morel, or brain mushroom',sci:'Gyromitra esculenta',v:'deadly',t:'The classic false morel of spring conifer forests. It contains gyromitrin, which the body turns into monomethylhydrazine, a poison that damages the liver and nervous system and has caused deaths. Cooking doesn\'t make it safe, and even the fumes from boiling it can poison people.'},
+    montana:{name:'Snow morel, or snowbank false morel',sci:'Maublancomyces montanus (formerly Gyromitra montana)',v:'avoid',t:'A big, pale false morel that comes up at the edges of melting snowbanks in western mountains. No North American poisonings have been tied to it, but its relatives contain gyromitrin, so it isn\'t recommended. Renamed in 2023; older guides call it Gyromitra montana or G. gigas.'},
+    infula:{name:'Hooded false morel',sci:'Paragyromitra infula (formerly Gyromitra infula)',v:'toxic',t:'A fall false morel on rotting conifer wood, with a reddish- to dark-brown saddle-shaped cap. It contains gyromitrin, like the brain mushroom. It\'s also called the elfin saddle, a name it shares with Helvella.'},
+    vespertina:{name:'Western black elfin saddle',sci:'Helvella vespertina',v:'avoid',t:'The common black elfin saddle of the West: a gray-to-black lobed cap on a white, deeply fluted stem, under conifers in fall and early winter. Described in 2013; older guides call it Helvella lacunosa. Elfin saddles contain traces of gyromitrin and are best not eaten.'},
+    dryophila:{name:'Oak-loving elfin saddle',sci:'Helvella dryophila',v:'avoid',t:'Nearly identical to the western black elfin saddle, with a darker, squatter cap, but it grows with oaks and fruits from late winter into spring. The host tree is the easiest way to tell them apart. Not recommended for eating.'},
+    pale:{name:'White elfin saddles',sci:'Helvella crispa group',v:'avoid',t:'White to cream saddle-shaped caps on a white, fluted stem. They have long gone by the European name Helvella crispa, but DNA work has split the black elfin saddles into new western species, and the white ones may turn out the same way. Not recommended for eating.'},
     populiphila:{name:'Western half-free morel',sci:'Morchella populiphila',v:'edible',t:'With black cottonwood along western rivers. Edible when thoroughly cooked.'},
     rufobrunnea:{name:'Blushing morel',sci:'Morchella rufobrunnea',v:'edible',t:'Young caps grayish with pale ridges, maturing yellowish and blushing where touched. A coastal California landscaping morel that can fruit outside the usual spring season. Edible when thoroughly cooked.'},
     americana:{name:'Yellow morel',sci:'Morchella americana',v:'edible',t:'Formerly M. esculentoides. Riparian woods and orchards. Edible when thoroughly cooked.'},
@@ -1003,7 +1033,7 @@ const REFS = {
   chanterelles:"Arora &amp; Dunham (2008), <i>Cantharellus californicus</i> sp. nov., Economic Botany; Dunham, O'Dell &amp; Molina (2003), <i>C. cascadensis</i>, Mycological Research; MykoWeb, <i>California Fungi</i>.",
   craterellus:'Arora &amp; Frank (2015), Index Fungorum 249 (<i>C. calicornucopioides</i>, <i>C. atrocinereus</i>); Trappe (2004), habitat of <i>C. tubaeformis</i> in Oregon, Mycologia; IUCN Red List (2025), <i>C. atrocinereus</i>.',
   porcini:'Arora &amp; Simonini (2008), California porcini, Economic Botany; Thiers (1975), <i>California Mushrooms: A Field Guide to the Boletes</i>; Duffy, <i>Toxic Fungi of Western North America</i>.',
-  morels:'Kuo et al. (2012), Taxonomic revision of true morels in Canada and the United States, Mycologia; Pilz et al. (2007), USDA PNW-GTR-710; MushroomExpert.com.',
+  morels:'Kuo et al. (2012), Taxonomic revision of true morels in Canada and the United States, Mycologia; Pilz et al. (2007), USDA PNW-GTR-710; Nguyen et al. (2013), the <i>Helvella lacunosa</i> complex in western North America, Mycologia; Duffy, <i>Toxic Fungi of Western North America</i> (gyromitrin group); MushroomExpert.com.',
   candycaps:'Methven (1997), <i>Agaricales of California 10: Lactarius</i>; Wood et al. (2012), the maple odor of the candy cap; MykoWeb, <i>California Fungi</i>.',
   blewits:'Matheny &amp; Swenie (2018), the <i>Inocybe geophylla</i> group in North America, Mycologia; MykoWeb, <i>California Fungi</i>; MushroomExpert.com.',
   lactarius:'Methven (1997), <i>Agaricales of California 10: Lactarius</i>; Hesler &amp; Smith (1979), <i>North American Species of Lactarius</i>; MykoWeb, <i>California Fungi</i>.',
