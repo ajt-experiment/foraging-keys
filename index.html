@@ -868,7 +868,7 @@ const GLOSS = [
 ];
 const gid = e => 'g-' + e.t.replace(/\s+/g,'-');
 const GBYID = Object.fromEntries(GLOSS.map(e => [gid(e), e]));
-const GPATS = GLOSS.filter(e => e.m).flatMap(e => e.m.split('|').map(p => [p, gid(e)]))
+const GPATS = GLOSS.filter(e => e.m).map(e => [e.m, gid(e)])
   .sort((a,b) => b[0].length - a[0].length);
 const GRE = new RegExp('\\b(' + GPATS.map(([p]) => '(' + p + ')').join('|') + ')(?![\\w-])', 'gi');
 
